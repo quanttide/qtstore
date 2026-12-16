@@ -8,107 +8,143 @@
 <style>
 
   :root{
-    --paper:#f4f1e9;
-    --ink:#242522;
-    --brick:#a65d42;
-    --sage:#8b927c;
-    --muted:#6f7168;
-    --line:rgba(36,37,34,.15);
+    --ultra:#3730a3;
+    --deep:#25206f;
+    --lilac:#c7c4ff;
+    --cold:#f7f8fa;
+    --white:#ffffff;
+    --ink:#20232b;
+    --muted:#5b6070;
+    --line:#dde1e8;
   }
   *{margin:0;padding:0;box-sizing:border-box}
   html{scroll-behavior:smooth}
   body{
     font-family:"PingFang SC","Helvetica Neue","Microsoft YaHei",sans-serif;
-    background:var(--paper);color:var(--ink);line-height:1.78;
+    background:var(--cold);color:var(--ink);line-height:1.75;
     -webkit-font-smoothing:antialiased;
   }
-  h1,h2,.serif{font-family:"Songti SC","Noto Serif SC",Georgia,serif;font-weight:600}
+  h1,h2,h3{font-weight:800;line-height:1.12;letter-spacing:-.01em}
   a{color:inherit;text-decoration:none}
-  .wrap{max-width:940px;margin:0 auto;padding:0 28px}
   img,svg{display:block;max-width:100%}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 40px}
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.14em}
 
   /* 顶栏 */
-  .topbar{border-bottom:1px solid var(--line)}
-  .bar{display:flex;align-items:baseline;justify-content:space-between;padding:22px 0}
-  .brand{font-family:"Songti SC","Noto Serif SC",serif;font-size:19px;letter-spacing:4px}
-  .brand span{font-size:10px;letter-spacing:3px;color:var(--muted);margin-left:10px;font-family:inherit}
-  .bar nav{font-size:13px;color:var(--muted);letter-spacing:1px}
-  .bar nav a:hover{color:var(--brick)}
-
-  /* 小节标签 */
-  .label{
-    font-size:11px;letter-spacing:3px;color:var(--muted);text-transform:uppercase;
-    padding-bottom:10px;border-bottom:1px solid var(--line);
+  .site-head{background:var(--white);border-bottom:1px solid var(--line)}
+  .site-head .wrap{display:flex;align-items:center;justify-content:space-between;height:74px}
+  .wordmark{font-weight:800;font-size:19px;letter-spacing:-.01em}
+  .wordmark em{
+    font-style:normal;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+    font-size:11px;letter-spacing:.16em;color:var(--ultra);margin-left:12px;font-weight:500;
   }
-  section{margin-top:84px}
-  section:first-of-type{margin-top:0}
+  .nav{display:flex;gap:28px;font-size:13.5px;color:var(--muted)}
+  .nav a:hover{color:var(--ultra)}
+
+  /* 栏目编号标签 */
+  .slabel{
+    display:flex;justify-content:space-between;align-items:baseline;
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.16em;
+    font-size:11px;color:var(--ultra);
+    border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:34px;
+  }
+  .slabel span:last-child{color:var(--muted)}
+
+  /* 图片容器：悬停轻微放大 */
+  .pic{overflow:hidden;background:var(--white)}
+  .pic svg{width:100%;height:auto;transition:transform .6s ease}
+  .pic:hover svg{transform:scale(1.03)}
 
   /* 到店信息 */
-  .visit{margin-top:84px}
-  .rows{margin-top:22px}
-  .row{display:flex;gap:20px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}
+  .visit{margin-top:96px}
+  .row{display:flex;gap:24px;padding:15px 0;border-bottom:1px solid var(--line);font-size:15px}
   .row:last-child{border-bottom:none}
-  .row .lbl{flex:0 0 80px;color:var(--muted);font-size:12px;letter-spacing:2px;padding-top:4px}
-  .go{
-    display:inline-block;margin-top:22px;padding:12px 26px;
-    background:var(--ink);color:var(--paper);font-size:14px;letter-spacing:1px;
+  .row .lbl{
+    flex:0 0 96px;color:var(--muted);font-size:11px;letter-spacing:.16em;padding-top:5px;
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
   }
-  .go:hover{background:var(--brick)}
+  .go{
+    display:inline-block;margin-top:26px;padding:14px 30px;
+    background:var(--ultra);color:#fff;font-size:14px;letter-spacing:.04em;
+  }
+  .go:hover{background:var(--deep)}
 
   /* 页脚 */
-  footer{margin-top:96px;border-top:1px solid var(--line);padding:26px 0 40px;font-size:12.5px;color:var(--muted);letter-spacing:1px}
-  footer a{border-bottom:1px solid var(--line)}
-  footer a:hover{color:var(--brick)}
+  .site-foot{background:var(--deep);color:var(--lilac);margin-top:110px;padding:56px 0 44px}
+  .site-foot .big{font-size:clamp(26px,4vw,44px);font-weight:800;color:#fff;letter-spacing:-.01em}
+  .site-foot .lines{margin-top:16px;font-size:12px;letter-spacing:.16em;line-height:2}
+  .site-foot a{color:#fff;border-bottom:1px solid rgba(199,196,255,.5)}
+  .site-foot a:hover{border-color:#fff}
 
+  section{margin-top:104px}
   @media(max-width:760px){
     .wrap{padding:0 20px}
-    section{margin-top:60px}
+    section{margin-top:68px}
+    .site-head .wrap{height:64px}
+    .nav{gap:18px;font-size:13px}
   }
 
-  /* 首屏 */
-  .hero{padding:64px 0 0}
-  .hero .kind{font-size:12px;letter-spacing:3px;color:var(--sage)}
-  .hero h1{font-size:clamp(32px,6vw,58px);letter-spacing:4px;line-height:1.1;margin-top:14px}
-  .hero .slogan{font-family:"Songti SC","Noto Serif SC",serif;font-size:clamp(16px,2.4vw,21px);color:var(--brick);margin-top:12px}
-  .hero .sub{font-size:16px;color:#4e504a;margin-top:20px;max-width:34em}
-  .hero .shot{margin-top:36px}
-  .hero .shot svg{width:100%;height:auto}
+  /* 门店页改用暖色强调，不用蓝色装饰 */
+  .site-head,.site-foot{--ultra:var(--warm)}
+  :root{--warm:#a65d42}
+  .slabel{color:var(--warm)}
+  .store-hero{padding:64px 0 0}
+  .store-hero .idx{
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;
+    letter-spacing:.18em;color:var(--warm);
+  }
+  .store-hero h1{
+    margin-top:16px;font-size:clamp(40px,8.4vw,104px);letter-spacing:-.02em;line-height:1;
+  }
+  .store-hero .slogan{margin-top:18px;font-size:clamp(17px,2.4vw,24px);font-weight:600;color:var(--warm)}
+  .store-hero .pic{margin-top:44px}
 
-  /* 体验 */
-  .xp{display:grid;grid-template-columns:repeat(2,1fr);gap:10px 40px;margin-top:24px}
-  @media(max-width:700px){.xp{grid-template-columns:1fr}}
-  .xp div{padding:12px 0;border-bottom:1px solid var(--line);font-size:15px;color:#4e504a}
-  .xp div b{color:var(--ink);font-weight:600;margin-right:10px}
+  .intro p{font-size:clamp(18px,2.4vw,24px);line-height:1.6;max-width:26em;font-weight:500}
+  .intro p + p{margin-top:18px;font-size:16px;font-weight:400;color:var(--muted);max-width:34em}
 
-  /* 精选 */
-  .picks{display:grid;gap:28px;margin-top:26px}
-  .pick{display:grid;grid-template-columns:1.15fr 1fr;gap:30px;align-items:center}
-  .pick.rev{grid-template-columns:1fr 1.15fr;direction:rtl}
-  .pick.rev .txt{direction:ltr}
-  .pick h3{font-family:"Songti SC","Noto Serif SC",serif;font-size:clamp(19px,2.6vw,24px);letter-spacing:1px}
-  .pick p{margin-top:12px;font-size:15px;color:#4e504a}
-  .pick .link{display:inline-block;margin-top:14px;font-size:13px;color:var(--brick);letter-spacing:1px}
-  @media(max-width:760px){.pick,.pick.rev{grid-template-columns:1fr;gap:18px;direction:ltr}}
+  .xp{display:grid;grid-template-columns:repeat(2,1fr);gap:0 56px}
+  @media(max-width:760px){.xp{grid-template-columns:1fr}}
+  .xp div{padding:22px 0;border-bottom:1px solid var(--line)}
+  .xp h3{font-size:19px}
+  .xp p{margin-top:8px;font-size:15px;color:var(--muted)}
 
-  .footnote{margin-top:36px;font-size:14px}
-  .footnote a{color:var(--brick)}
+  .shots{display:grid;gap:44px}
+  .shots .cap{margin-top:12px;font-size:13px;color:var(--muted)}
+
+  .price li{
+    list-style:none;display:flex;justify-content:space-between;gap:20px;align-items:baseline;
+    padding:14px 0;border-bottom:1px solid var(--line);font-size:15.5px;
+  }
+  .price li:last-child{border-bottom:none}
+  .price .sub{display:block;font-size:12.5px;color:var(--muted);letter-spacing:.02em}
+  .price .num{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--warm);white-space:nowrap}
+
+  .events li{
+    list-style:none;display:flex;justify-content:space-between;gap:18px;
+    padding:14px 0;border-bottom:1px solid var(--line);font-size:15.5px;
+  }
+  .events li:last-child{border-bottom:none}
+  .events li span:last-child{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:var(--muted);white-space:nowrap}
+  .note{margin-top:20px;font-size:15px;color:var(--muted);max-width:34em}
 </style>
 </head>
 <body>
-<header class="topbar">
-  <div class="wrap bar">
-    <a class="brand" href="/">街遇<span>JIEYU</span></a>
-    <nav><a href="/">全部门店</a></nav>
+<header class="site-head">
+  <div class="wrap">
+    <a class="wordmark" href="/">量潮jieyu<em>街遇 JIEYU</em></a>
+    <nav class="nav">
+      <a href="/">发现</a>
+      <a href="/about.html">关于</a>
+    </nav>
   </div>
 </header>
 
 <main class="wrap">
-  <section class="hero">
-    <div class="kind">滁州 · 咖啡馆</div>
+  <section class="store-hero">
+    <div class="idx">01 / CAFE · 滁州 · 悦达 889 文创街区</div>
     <h1>SOFA COFFEE</h1>
     <div class="slogan">Slow Down, Stay Awhile.</div>
-    <p class="sub">一家适合坐下来喝咖啡、听音乐、享受夜晚的复古美式咖啡馆。白天窗户照进来，入夜灯亮起来，沙发永远留着一个位置。</p>
-    <div class="shot"><svg class="art" viewBox="0 0 880 440" role="img" aria-label="复古美式咖啡馆一角：大沙发、吊灯、边桌上一杯热咖啡">
+    <div class="pic"><svg class="art" viewBox="0 0 880 440" role="img" aria-label="复古美式咖啡馆一角：大沙发、吊灯、边桌上一杯热咖啡">
       <defs>
         <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stop-color="#4d3624"/><stop offset="1" stop-color="#2b1d14"/>
@@ -170,20 +206,25 @@
     </svg></div>
   </section>
 
+  <section class="intro">
+    <p>沙发咖啡，滁州老城中心悦达 889 文创街区里的一家复古美式咖啡馆——白天是咖啡馆，入夜换成微醺的小酒馆。</p>
+    <p>由原地委大院改造，被南湖与内城河环抱。我们想做的，不止是一杯好咖啡。复古的装潢、慵懒的沙发、随性的音乐，让走进来的人都能把节奏调慢。</p>
+  </section>
+
   <section>
-    <div class="label">体验 · What You Can Do</div>
+    <div class="slabel"><span>空间体验</span><span>WHAT YOU CAN DO</span></div>
     <div class="xp">
-      <div><b>咖啡</b>精品意式与手冲，招牌冰拿铁加一撮薄荷叶</div>
-      <div><b>甜品</b>手作蛋糕，柠檬蛋糕与提拉米苏最常被点</div>
-      <div><b>音乐</b>入夜后的民谣与老歌现场，偶尔一场本地演出</div>
-      <div><b>日咖夜酒</b>白天咖啡馆，入夜换成微醺的小酒馆</div>
+      <div><h3>咖啡</h3><p>精品意式与手冲，招牌冰拿铁加一撮薄荷叶。</p></div>
+      <div><h3>甜品</h3><p>手作蛋糕，柠檬蛋糕与提拉米苏最常被点。人均约 36 元。</p></div>
+      <div><h3>音乐现场</h3><p>入夜后的民谣与老歌，偶尔一场本地音乐人演出。</p></div>
+      <div><h3>日咖夜酒</h3><p>营业至凌晨 1 点，越夜越热闹。</p></div>
     </div>
   </section>
 
   <section>
-    <div class="label">精选 · Selected</div>
-    <div class="picks">
-      <div class="pick">
+    <div class="slabel"><span>精选照片</span><span>SELECTED</span></div>
+    <div class="shots">
+      <div>
         <div class="pic"><svg viewBox="0 0 520 380" role="img" aria-label="桌上的一杯冰拿铁与一块柠檬蛋糕">
         <defs>
           <linearGradient id="t1" x1="0" y1="0" x2="0" y2="1">
@@ -206,13 +247,9 @@
         <circle cx="398" cy="256" r="6" fill="#f2d982"/>
         <ellipse cx="385" cy="300" rx="76" ry="12" fill="#c8ae86"/>
       </svg></div>
-        <div class="txt">
-          <h3>一杯冰拿铁，一块柠檬蛋糕</h3>
-          <p>咖啡打底，甜品收尾，是这里最常见的组合。人均约 36 元。</p>
-          <a class="link" href="sofa-coffee-detail.html#menu">看完整菜单 →</a>
-        </div>
+        <div class="cap">一杯冰拿铁，一块柠檬蛋糕。</div>
       </div>
-      <div class="pick rev">
+      <div>
         <div class="pic"><svg viewBox="0 0 520 380" role="img" aria-label="入夜的咖啡馆：吊灯、麦克风与窗外的夜色">
         <defs>
           <linearGradient id="nt" x1="0" y1="0" x2="1" y2="1">
@@ -246,30 +283,57 @@
         </g>
         <rect y="300" width="520" height="80" fill="#150e09"/>
       </svg></div>
-        <div class="txt">
-          <h3>越夜越热闹</h3>
-          <p>灯火调暗，麦克风立起来。营业到凌晨 1 点，来的人多半不急着走。</p>
-          <a class="link" href="sofa-coffee-detail.html#events">看有哪些活动 →</a>
-        </div>
+        <div class="cap">灯火调暗，麦克风立起来。</div>
       </div>
     </div>
-    <p class="footnote"><a href="sofa-coffee-detail.html">完整菜单、活动与这家店的来历 →</a></p>
+  </section>
+
+  <section>
+    <div class="slabel"><span>菜单</span><span>MENU</span></div>
+    <ul class="price">
+      <li><span>招牌冰拿铁<span class="sub">Iced Latte · 薄荷叶特调</span></span><span class="num">¥28</span></li>
+      <li><span>经典美式<span class="sub">Americano</span></span><span class="num">¥22</span></li>
+      <li><span>燕麦奶咖<span class="sub">Oat Milk Coffee</span></span><span class="num">¥30</span></li>
+      <li><span>手冲单品<span class="sub">Pour Over</span></span><span class="num">¥38</span></li>
+      <li><span>柠檬蛋糕<span class="sub">Lemon Cake · 人气甜品</span></span><span class="num">¥26</span></li>
+      <li><span>提拉米苏<span class="sub">Tiramisu</span></span><span class="num">¥28</span></li>
+      <li><span>特调气泡<span class="sub">Signature Soda</span></span><span class="num">¥26</span></li>
+      <li><span>晚间特调酒<span class="sub">Evening Cocktail · 夜场限定</span></span><span class="num">¥48</span></li>
+    </ul>
+    <p class="note">价格为参考，以店内实际为准。</p>
+  </section>
+
+  <section>
+    <div class="slabel"><span>入夜之后</span><span>AFTER DARK</span></div>
+    <ul class="events">
+      <li><span>夏日音乐会 · 本地音乐人现场，含饮品手礼</span><span>不定期</span></li>
+      <li><span>周三茶会 · 主题雅集，以茶会友</span><span>周三</span></li>
+      <li><span>民谣之夜 · 吉他与歌声</span><span>夜场</span></li>
+      <li><span>深夜小聚 · 营业至凌晨 1 点</span><span>每晚</span></li>
+    </ul>
+    <p class="note">民谣、老歌、合唱……这里不需要完美的演出，只要真实跳动的心音。</p>
   </section>
 
   <section class="visit">
-    <div class="label">到店 · Visit</div>
+    <div class="slabel"><span>到店信息</span><span>VISIT</span></div>
     <div class="rows">
       <div class="row"><span class="lbl">地址</span><div>琅琊区育新东路 158 号，悦达 889 文创街区 9 栋 206-207<br>（原 1912 街区 · 打篮球场地往前二楼）</div></div>
-      <div class="row"><span class="lbl">营业</span><div>10:30 – 次日 01:00（日咖夜酒）</div></div>
-      <div class="row"><span class="lbl">电话</span><div>138 5500 5031</div></div>
+      <div class="row"><span class="lbl">营业时间</span><div>10:30 – 次日 01:00（日咖夜酒）</div></div>
+      <div class="row"><span class="lbl">电话</span><div><a href="tel:13855005031">138 5500 5031</a></div></div>
       <div class="row"><span class="lbl">公交</span><div>解放小学 / 南大院 / 东大街站，23、5、11、12 路等可达</div></div>
+      <div class="row"><span class="lbl">周边</span><div>南湖、四合路美食街、凤凰夜市与三里亭小吃街，逛吃夜游一站串联</div></div>
     </div>
-    <a class="go" href="https://uri.amap.com/search?keyword=SOFA%20COFFEE%20%E6%82%A6%E8%BE%BE889%20%E6%BB%81%E5%B7%9E" target="_blank" rel="noopener">在高德地图里导航</a>
+    <a class="go" href="https://uri.amap.com/search?keyword=SOFA%20COFFEE%20%E6%82%A6%E8%BE%BE889%20%E6%BB%81%E5%B7%9E" target="_blank" rel="noopener">在高德地图里打开地图</a>
   </section>
 </main>
 
-<footer>
-  <div class="wrap">街遇 JIEYU · 量潮旗下品牌 · <a href="/">更多门店</a></div>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="big">街上见。</div>
+    <div class="lines">
+      JIEYU · A QUANTTIDE PROJECT · <a href="/">返回发现</a>
+    </div>
+  </div>
 </footer>
 </body>
 </html>

@@ -4,106 +4,159 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>街遇 JIEYU | 在街角，遇见有趣的地方</title>
-<meta name="description" content="街遇 JIEYU：发现城市里的特色门店与生活空间。">
+<meta name="description" content="街遇 JIEYU：独立城市指南，发现值得去的特色门店与生活空间。">
 <style>
 
   :root{
-    --paper:#f4f1e9;
-    --ink:#242522;
-    --brick:#a65d42;
-    --sage:#8b927c;
-    --muted:#6f7168;
-    --line:rgba(36,37,34,.15);
+    --ultra:#3730a3;
+    --deep:#25206f;
+    --lilac:#c7c4ff;
+    --cold:#f7f8fa;
+    --white:#ffffff;
+    --ink:#20232b;
+    --muted:#5b6070;
+    --line:#dde1e8;
   }
   *{margin:0;padding:0;box-sizing:border-box}
   html{scroll-behavior:smooth}
   body{
     font-family:"PingFang SC","Helvetica Neue","Microsoft YaHei",sans-serif;
-    background:var(--paper);color:var(--ink);line-height:1.78;
+    background:var(--cold);color:var(--ink);line-height:1.75;
     -webkit-font-smoothing:antialiased;
   }
-  h1,h2,.serif{font-family:"Songti SC","Noto Serif SC",Georgia,serif;font-weight:600}
+  h1,h2,h3{font-weight:800;line-height:1.12;letter-spacing:-.01em}
   a{color:inherit;text-decoration:none}
-  .wrap{max-width:940px;margin:0 auto;padding:0 28px}
   img,svg{display:block;max-width:100%}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 40px}
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.14em}
 
   /* 顶栏 */
-  .topbar{border-bottom:1px solid var(--line)}
-  .bar{display:flex;align-items:baseline;justify-content:space-between;padding:22px 0}
-  .brand{font-family:"Songti SC","Noto Serif SC",serif;font-size:19px;letter-spacing:4px}
-  .brand span{font-size:10px;letter-spacing:3px;color:var(--muted);margin-left:10px;font-family:inherit}
-  .bar nav{font-size:13px;color:var(--muted);letter-spacing:1px}
-  .bar nav a:hover{color:var(--brick)}
-
-  /* 小节标签 */
-  .label{
-    font-size:11px;letter-spacing:3px;color:var(--muted);text-transform:uppercase;
-    padding-bottom:10px;border-bottom:1px solid var(--line);
+  .site-head{background:var(--white);border-bottom:1px solid var(--line)}
+  .site-head .wrap{display:flex;align-items:center;justify-content:space-between;height:74px}
+  .wordmark{font-weight:800;font-size:19px;letter-spacing:-.01em}
+  .wordmark em{
+    font-style:normal;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+    font-size:11px;letter-spacing:.16em;color:var(--ultra);margin-left:12px;font-weight:500;
   }
-  section{margin-top:84px}
-  section:first-of-type{margin-top:0}
+  .nav{display:flex;gap:28px;font-size:13.5px;color:var(--muted)}
+  .nav a:hover{color:var(--ultra)}
+
+  /* 栏目编号标签 */
+  .slabel{
+    display:flex;justify-content:space-between;align-items:baseline;
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.16em;
+    font-size:11px;color:var(--ultra);
+    border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:34px;
+  }
+  .slabel span:last-child{color:var(--muted)}
+
+  /* 图片容器：悬停轻微放大 */
+  .pic{overflow:hidden;background:var(--white)}
+  .pic svg{width:100%;height:auto;transition:transform .6s ease}
+  .pic:hover svg{transform:scale(1.03)}
 
   /* 到店信息 */
-  .visit{margin-top:84px}
-  .rows{margin-top:22px}
-  .row{display:flex;gap:20px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}
+  .visit{margin-top:96px}
+  .row{display:flex;gap:24px;padding:15px 0;border-bottom:1px solid var(--line);font-size:15px}
   .row:last-child{border-bottom:none}
-  .row .lbl{flex:0 0 80px;color:var(--muted);font-size:12px;letter-spacing:2px;padding-top:4px}
-  .go{
-    display:inline-block;margin-top:22px;padding:12px 26px;
-    background:var(--ink);color:var(--paper);font-size:14px;letter-spacing:1px;
+  .row .lbl{
+    flex:0 0 96px;color:var(--muted);font-size:11px;letter-spacing:.16em;padding-top:5px;
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
   }
-  .go:hover{background:var(--brick)}
+  .go{
+    display:inline-block;margin-top:26px;padding:14px 30px;
+    background:var(--ultra);color:#fff;font-size:14px;letter-spacing:.04em;
+  }
+  .go:hover{background:var(--deep)}
 
   /* 页脚 */
-  footer{margin-top:96px;border-top:1px solid var(--line);padding:26px 0 40px;font-size:12.5px;color:var(--muted);letter-spacing:1px}
-  footer a{border-bottom:1px solid var(--line)}
-  footer a:hover{color:var(--brick)}
+  .site-foot{background:var(--deep);color:var(--lilac);margin-top:110px;padding:56px 0 44px}
+  .site-foot .big{font-size:clamp(26px,4vw,44px);font-weight:800;color:#fff;letter-spacing:-.01em}
+  .site-foot .lines{margin-top:16px;font-size:12px;letter-spacing:.16em;line-height:2}
+  .site-foot a{color:#fff;border-bottom:1px solid rgba(199,196,255,.5)}
+  .site-foot a:hover{border-color:#fff}
 
+  section{margin-top:104px}
   @media(max-width:760px){
     .wrap{padding:0 20px}
-    section{margin-top:60px}
+    section{margin-top:68px}
+    .site-head .wrap{height:64px}
+    .nav{gap:18px;font-size:13px}
   }
 
-  /* 首屏 */
-  .lede{padding:88px 0 0}
-  .lede h1{font-size:clamp(30px,5vw,50px);line-height:1.25;letter-spacing:2px}
-  .lede p{margin-top:18px;font-size:16px;color:var(--muted)}
-
-  /* 门店列表 */
-  .entry{display:grid;grid-template-columns:1.25fr 1fr;gap:36px;align-items:center;margin-top:52px}
-  .entry.rev{grid-template-columns:1fr 1.25fr;direction:rtl}
-  .entry.rev .txt{direction:ltr}
-  .entry .pic svg{width:100%;height:auto}
-  .entry h2{font-size:clamp(21px,3vw,28px);letter-spacing:2px}
-  .entry h2 a:hover{color:var(--brick)}
-  .entry .meta{margin-top:8px;font-size:12.5px;color:var(--sage);letter-spacing:2px}
-  .entry p{margin-top:14px;font-size:15px;color:#4e504a}
-  .entry .more{display:inline-block;margin-top:16px;font-size:13px;color:var(--brick);letter-spacing:1px}
-  @media(max-width:760px){
-    .entry,.entry.rev{grid-template-columns:1fr;gap:22px;direction:ltr}
+  /* 封面 */
+  .cover{background:var(--ultra);color:#fff;padding:74px 0 64px}
+  .cover .meta{
+    display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;
+    letter-spacing:.18em;color:var(--lilac);
   }
+  .cover h1{
+    margin-top:56px;font-size:clamp(38px,7.4vw,86px);line-height:1.04;
+    letter-spacing:-.02em;max-width:15em;
+  }
+  .cover .claim{margin-top:30px;font-size:clamp(15px,2vw,19px);color:var(--lilac);letter-spacing:.04em}
+  .cover .bottom{
+    display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:76px;
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;
+    letter-spacing:.18em;color:var(--lilac);
+  }
+  @media(max-width:760px){.cover{padding:52px 0 44px}.cover h1{margin-top:38px}.cover .bottom{margin-top:52px}}
+
+  /* 本期发现 */
+  .feature{display:grid;grid-template-columns:1.35fr 1fr;gap:48px;align-items:end}
+  .feature + .feature{margin-top:96px}
+  .feature.rev{grid-template-columns:1fr 1.35fr;direction:rtl}
+  .feature.rev .txt{direction:ltr}
+  .feature .idx{
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;
+    letter-spacing:.18em;color:var(--ultra);
+  }
+  .feature h2{margin-top:14px;font-size:clamp(28px,4.4vw,52px);letter-spacing:-.02em}
+  .feature .slogan{margin-top:12px;font-size:15px;color:var(--ultra);font-weight:600}
+  .feature p{margin-top:14px;font-size:15.5px;color:var(--muted);max-width:30em}
+  .feature .more{
+    display:inline-block;margin-top:22px;font-size:13px;letter-spacing:.12em;
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+    border-bottom:1px solid var(--ultra);padding-bottom:4px;color:var(--ultra);
+  }
+  .feature a.block:hover{color:var(--ultra)}
+  @media(max-width:860px){.feature,.feature.rev{grid-template-columns:1fr;gap:24px;direction:ltr}}
 </style>
 </head>
 <body>
-<header class="topbar">
-  <div class="wrap bar">
-    <a class="brand" href="/">街遇<span>JIEYU</span></a>
-    <nav><a href="about.html">关于街遇</a></nav>
+<header class="site-head">
+  <div class="wrap">
+    <a class="wordmark" href="/">量潮jieyu<em>街遇 JIEYU</em></a>
+    <nav class="nav">
+      <a href="#featured">发现</a>
+      <a href="about.html">关于</a>
+    </nav>
   </div>
 </header>
 
-<main class="wrap">
-  <section class="lede">
-    <h1>在街角，遇见有趣的地方。</h1>
-    <p>发现城市里的特色门店与生活空间。</p>
+<main>
+  <section class="cover" style="margin-top:0">
+    <div class="wrap">
+      <div class="meta">
+        <span>INDEPENDENT CITY GUIDE</span>
+        <span>VOL. 001 / 2026</span>
+      </div>
+      <h1>城市很大，<br>值得去的地方<br>不必很远。</h1>
+      <p class="claim">在街角，遇见有趣的地方。</p>
+      <div class="bottom">
+        <span>DISCOVER PLACES</span>
+        <span>向下探索 ↓</span>
+      </div>
+    </div>
   </section>
 
-  <section>
-    <div class="label">发现门店 · Chosen Places</div>
+  <section id="featured">
+    <div class="wrap">
+      <div class="slabel"><span>本期发现</span><span>01 — 02 / PLACES WORTH FINDING</span></div>
 
-    <article class="entry">
-      <a class="pic" href="stores/sofa-coffee.html"><svg viewBox="0 0 900 300" role="img" aria-label="SOFA COFFEE：复古美式空间里的沙发与吊灯">
+      <article class="feature">
+        <a class="block pic" href="stores/sofa-coffee.html"><svg viewBox="0 0 900 300" role="img" aria-label="SOFA COFFEE：复古美式空间里的沙发与吊灯">
           <defs>
             <linearGradient id="sw" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0" stop-color="#4d3624"/><stop offset="1" stop-color="#2b1d14"/>
@@ -144,16 +197,17 @@
           <rect y="262" width="900" height="38" fill="#241812"/>
           <ellipse cx="500" cy="276" rx="220" ry="14" fill="#c8873f" fill-opacity=".16"/>
         </svg></a>
-      <div class="txt">
-        <h2><a href="stores/sofa-coffee.html">SOFA COFFEE</a></h2>
-        <div class="meta">滁州 · 咖啡馆</div>
-        <p>复古美式空间，日咖夜酒。</p>
-        <a class="more" href="stores/sofa-coffee.html">进店看看 →</a>
-      </div>
-    </article>
+        <div class="txt">
+          <div class="idx">01 / CAFE</div>
+          <h2><a href="stores/sofa-coffee.html">SOFA COFFEE</a></h2>
+          <div class="slogan">Slow Down, Stay Awhile.</div>
+          <p>坐下来，慢一点。咖啡、甜品，以及日咖夜酒的生活方式。</p>
+          <a class="more" href="stores/sofa-coffee.html">进店看看 →</a>
+        </div>
+      </article>
 
-    <article class="entry rev">
-      <a class="pic" href="stores/jin-gallery.html"><svg viewBox="0 0 900 300" role="img" aria-label="槿·画廊·咖啡：挂满画的墙面与画架">
+      <article class="feature rev">
+        <a class="block pic" href="stores/jin-gallery.html"><svg viewBox="0 0 900 300" role="img" aria-label="槿·画廊·咖啡：挂满画的墙面与画架">
           <defs>
             <linearGradient id="jw" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0" stop-color="#f4eee1"/><stop offset="1" stop-color="#e8dfcb"/>
@@ -181,18 +235,25 @@
           <path d="M748 182 q6 -12 0 -22 M768 182 q6 -12 0 -22" stroke="#b9ab90" stroke-width="3" fill="none" stroke-linecap="round"/>
           <rect y="280" width="900" height="20" fill="#e2d9c4"/>
         </svg></a>
-      <div class="txt">
-        <h2><a href="stores/jin-gallery.html">槿·画廊·咖啡</a></h2>
-        <div class="meta">滁州 · 艺术空间</div>
-        <p>看展、喝咖啡、体验手作。</p>
-        <a class="more" href="stores/jin-gallery.html">进店看看 →</a>
-      </div>
-    </article>
+        <div class="txt">
+          <div class="idx">02 / ART SPACE</div>
+          <h2><a href="stores/jin-gallery.html">槿 · 画廊 · 咖啡</a></h2>
+          <p>开在装修公司里的艺术乌托邦。看展、喝咖啡、做手作，让艺术成为日常的一部分。</p>
+          <a class="more" href="stores/jin-gallery.html">进店看看 →</a>
+        </div>
+      </article>
+    </div>
   </section>
 </main>
 
-<footer>
-  <div class="wrap">街遇 JIEYU · 量潮旗下品牌 · <a href="about.html">信息怎么收录</a></div>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="big">街上见。</div>
+    <div class="lines">
+      GOOD PLACES ARE CLOSER THAN YOU THINK.<br>
+      JIEYU · A QUANTTIDE PROJECT · <a href="about.html">关于街遇</a>
+    </div>
+  </div>
 </footer>
 </body>
 </html>

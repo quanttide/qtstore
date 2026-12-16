@@ -7,121 +7,158 @@
 <style>
 
   :root{
-    --paper:#f4f1e9;
-    --ink:#242522;
-    --brick:#a65d42;
-    --sage:#8b927c;
-    --muted:#6f7168;
-    --line:rgba(36,37,34,.15);
+    --ultra:#3730a3;
+    --deep:#25206f;
+    --lilac:#c7c4ff;
+    --cold:#f7f8fa;
+    --white:#ffffff;
+    --ink:#20232b;
+    --muted:#5b6070;
+    --line:#dde1e8;
   }
   *{margin:0;padding:0;box-sizing:border-box}
   html{scroll-behavior:smooth}
   body{
     font-family:"PingFang SC","Helvetica Neue","Microsoft YaHei",sans-serif;
-    background:var(--paper);color:var(--ink);line-height:1.78;
+    background:var(--cold);color:var(--ink);line-height:1.75;
     -webkit-font-smoothing:antialiased;
   }
-  h1,h2,.serif{font-family:"Songti SC","Noto Serif SC",Georgia,serif;font-weight:600}
+  h1,h2,h3{font-weight:800;line-height:1.12;letter-spacing:-.01em}
   a{color:inherit;text-decoration:none}
-  .wrap{max-width:940px;margin:0 auto;padding:0 28px}
   img,svg{display:block;max-width:100%}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 40px}
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.14em}
 
   /* 顶栏 */
-  .topbar{border-bottom:1px solid var(--line)}
-  .bar{display:flex;align-items:baseline;justify-content:space-between;padding:22px 0}
-  .brand{font-family:"Songti SC","Noto Serif SC",serif;font-size:19px;letter-spacing:4px}
-  .brand span{font-size:10px;letter-spacing:3px;color:var(--muted);margin-left:10px;font-family:inherit}
-  .bar nav{font-size:13px;color:var(--muted);letter-spacing:1px}
-  .bar nav a:hover{color:var(--brick)}
-
-  /* 小节标签 */
-  .label{
-    font-size:11px;letter-spacing:3px;color:var(--muted);text-transform:uppercase;
-    padding-bottom:10px;border-bottom:1px solid var(--line);
+  .site-head{background:var(--white);border-bottom:1px solid var(--line)}
+  .site-head .wrap{display:flex;align-items:center;justify-content:space-between;height:74px}
+  .wordmark{font-weight:800;font-size:19px;letter-spacing:-.01em}
+  .wordmark em{
+    font-style:normal;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+    font-size:11px;letter-spacing:.16em;color:var(--ultra);margin-left:12px;font-weight:500;
   }
-  section{margin-top:84px}
-  section:first-of-type{margin-top:0}
+  .nav{display:flex;gap:28px;font-size:13.5px;color:var(--muted)}
+  .nav a:hover{color:var(--ultra)}
+
+  /* 栏目编号标签 */
+  .slabel{
+    display:flex;justify-content:space-between;align-items:baseline;
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.16em;
+    font-size:11px;color:var(--ultra);
+    border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:34px;
+  }
+  .slabel span:last-child{color:var(--muted)}
+
+  /* 图片容器：悬停轻微放大 */
+  .pic{overflow:hidden;background:var(--white)}
+  .pic svg{width:100%;height:auto;transition:transform .6s ease}
+  .pic:hover svg{transform:scale(1.03)}
 
   /* 到店信息 */
-  .visit{margin-top:84px}
-  .rows{margin-top:22px}
-  .row{display:flex;gap:20px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}
+  .visit{margin-top:96px}
+  .row{display:flex;gap:24px;padding:15px 0;border-bottom:1px solid var(--line);font-size:15px}
   .row:last-child{border-bottom:none}
-  .row .lbl{flex:0 0 80px;color:var(--muted);font-size:12px;letter-spacing:2px;padding-top:4px}
-  .go{
-    display:inline-block;margin-top:22px;padding:12px 26px;
-    background:var(--ink);color:var(--paper);font-size:14px;letter-spacing:1px;
+  .row .lbl{
+    flex:0 0 96px;color:var(--muted);font-size:11px;letter-spacing:.16em;padding-top:5px;
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
   }
-  .go:hover{background:var(--brick)}
+  .go{
+    display:inline-block;margin-top:26px;padding:14px 30px;
+    background:var(--ultra);color:#fff;font-size:14px;letter-spacing:.04em;
+  }
+  .go:hover{background:var(--deep)}
 
   /* 页脚 */
-  footer{margin-top:96px;border-top:1px solid var(--line);padding:26px 0 40px;font-size:12.5px;color:var(--muted);letter-spacing:1px}
-  footer a{border-bottom:1px solid var(--line)}
-  footer a:hover{color:var(--brick)}
+  .site-foot{background:var(--deep);color:var(--lilac);margin-top:110px;padding:56px 0 44px}
+  .site-foot .big{font-size:clamp(26px,4vw,44px);font-weight:800;color:#fff;letter-spacing:-.01em}
+  .site-foot .lines{margin-top:16px;font-size:12px;letter-spacing:.16em;line-height:2}
+  .site-foot a{color:#fff;border-bottom:1px solid rgba(199,196,255,.5)}
+  .site-foot a:hover{border-color:#fff}
 
+  section{margin-top:104px}
   @media(max-width:760px){
     .wrap{padding:0 20px}
-    section{margin-top:60px}
+    section{margin-top:68px}
+    .site-head .wrap{height:64px}
+    .nav{gap:18px;font-size:13px}
   }
 
-  .lede{padding:84px 0 0}
-  .lede h1{font-size:clamp(28px,4.6vw,44px);letter-spacing:2px;line-height:1.3}
-  .lede p{margin-top:18px;font-size:16px;color:#4e504a;max-width:34em}
-  .rows{margin-top:22px}
-  .row{align-items:flex-start}
-  .row .lbl{flex:0 0 96px}
-  .row div:last-child{color:#4e504a}
-  .plain{font-size:15px;color:#4e504a;margin-top:22px}
-  .plain li{list-style:none;padding:10px 0;border-bottom:1px solid var(--line)}
-  .plain li:last-child{border-bottom:none}
-  .plain li b{color:var(--ink);font-weight:600}
+  .cover{background:var(--ultra);color:#fff;padding:74px 0 64px}
+  .cover .meta{
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;
+    letter-spacing:.18em;color:var(--lilac);
+  }
+  .cover h1{margin-top:48px;font-size:clamp(32px,6vw,64px);line-height:1.08;letter-spacing:-.02em}
+  .cover .claim{margin-top:24px;font-size:clamp(15px,2vw,18px);color:var(--lilac)}
+  .body p{font-size:clamp(17px,2.1vw,21px);line-height:1.65;max-width:30em;font-weight:500}
+  .body p + p{margin-top:18px;font-size:15.5px;font-weight:400;color:var(--muted);max-width:36em}
+  .facts li{
+    list-style:none;display:flex;gap:24px;padding:15px 0;border-bottom:1px solid var(--line);font-size:15.5px;
+  }
+  .facts li:last-child{border-bottom:none}
+  .facts .lbl{
+    flex:0 0 96px;color:var(--muted);font-size:11px;letter-spacing:.16em;padding-top:5px;
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  }
+  .facts .lbl-en{flex:0 0 96px}
 </style>
 </head>
 <body>
-<header class="topbar">
-  <div class="wrap bar">
-    <a class="brand" href="/">街遇<span>JIEYU</span></a>
-    <nav><a href="/">全部门店</a></nav>
+<header class="site-head">
+  <div class="wrap">
+    <a class="wordmark" href="/">量潮jieyu<em>街遇 JIEYU</em></a>
+    <nav class="nav">
+      <a href="/#featured">发现</a>
+      <a href="about.html">关于</a>
+    </nav>
   </div>
 </header>
 
-<main class="wrap">
-  <section class="lede">
-    <h1>在街角，遇见有趣的地方。</h1>
-    <p>街遇是一个展示和发现城市特色门店与生活空间的平台。它不替门店说很多话，而是帮门店把值得被看见的东西展示出来。</p>
-  </section>
-
-  <section>
-    <div class="label">品牌 · Brand</div>
-    <div class="rows">
-      <div class="row"><span class="lbl">是</span><div>展示和发现城市特色门店与生活空间的平台</div></div>
-      <div class="row"><span class="lbl">不是</span><div>团购平台、评价平台、探店内容媒体，也不是门店管理系统的公开首页</div></div>
+<main>
+  <section class="cover" style="margin-top:0">
+    <div class="wrap">
+      <div class="meta">ABOUT JIEYU / VOL. 001</div>
+      <h1>城市很大，<br>值得去的地方<br>不必很远。</h1>
+      <p class="claim">在街角，遇见有趣的地方。</p>
     </div>
   </section>
 
-  <section>
-    <div class="label">价值 · Values</div>
-    <ul class="plain">
-      <li><b>真实</b>　展示真实存在的门店和体验</li>
-      <li><b>有趣</b>　关注有特色、有个性的空间</li>
-      <li><b>发现</b>　让访客遇见原本不知道的地方</li>
-      <li><b>抵达</b>　让感兴趣的人能够顺利到店</li>
-    </ul>
-  </section>
+  <div class="wrap">
+    <section class="body">
+      <div class="slabel"><span>街遇是什么</span><span>WHAT WE ARE</span></div>
+      <p>街遇是一本持续更新的城市指南，也是一份门店名单。我们记录城市里有特色、有个性的门店与生活空间，把它们真实的样子讲清楚，让人愿意走进去。</p>
+      <p>它不是团购平台，不是评价平台，不是探店内容媒体，也不是门店管理系统的公开首页。街遇不替门店说很多话，而是帮门店把值得被看见的东西展示出来；也不替访客决定去哪，而是让原本可能错过的地方被看见。</p>
+    </section>
 
-  <section>
-    <div class="label">信息 · Credibility</div>
-    <ul class="plain">
-      <li><b>已核实</b>　正式展示</li>
-      <li><b>待核实</b>　不写成确定事实，页面显示「待确认」</li>
-      <li><b>暂无信息</b>　空着，不编，不用占位内容冒充事实</li>
-    </ul>
-    <p class="plain">评分、人均消费、营业时间、活动安排、菜单价格，都以门店确认为准。门店改一次，页面改一次，变更记在仓库的变更记录里。</p>
-  </section>
+    <section>
+      <div class="slabel"><span>我们怎么记录</span><span>HOW WE WORK</span></div>
+      <ul class="facts">
+        <li><span class="lbl">已核实</span><div>门店确认过的信息，正式展示。</div></li>
+        <li><span class="lbl">待核实</span><div>不写成确定事实，页面直接显示「待确认」。</div></li>
+        <li><span class="lbl">暂无信息</span><div>空着，不编，也不用占位内容冒充事实。</div></li>
+        <li><span class="lbl">更新</span><div>门店改一次，页面改一次，变更记在仓库的变更记录里。</div></li>
+      </ul>
+    </section>
+
+    <section>
+      <div class="slabel"><span>联系</span><span>CONTACT</span></div>
+      <ul class="facts">
+        <li><span class="lbl">品牌归属</span><div>JIEYU · A QUANTTIDE PROJECT（量潮旗下品牌）</div></li>
+        <li><span class="lbl">站点</span><div>store.quanttide.com</div></li>
+        <li><span class="lbl">门店收录</span><div>想让自己的店出现在街遇，或发现页面信息不准，直接找量潮说一声。</div></li>
+      </ul>
+    </section>
+  </div>
 </main>
 
-<footer>
-  <div class="wrap">街遇 JIEYU · 量潮旗下品牌 · store.quanttide.com</div>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="big">街上见。</div>
+    <div class="lines">
+      GOOD PLACES ARE CLOSER THAN YOU THINK.<br>
+      JIEYU · A QUANTTIDE PROJECT · <a href="/">返回首页</a>
+    </div>
+  </div>
 </footer>
 </body>
 </html>

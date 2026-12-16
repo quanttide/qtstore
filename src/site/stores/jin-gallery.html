@@ -3,115 +3,139 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>槿·画廊·咖啡 | 街遇 JIEYU</title>
-<meta name="description" content="槿·画廊·咖啡，滁州南谯区，开在装饰公司一楼的艺术生活空间：看展、喝咖啡、体验手作。">
+<title>槿 · 画廊 · 咖啡 | 街遇 JIEYU</title>
+<meta name="description" content="槿 · 画廊 · 咖啡，滁州南谯区，开在装饰公司一楼的艺术空间：看展、喝咖啡、体验手作。">
 <style>
 
   :root{
-    --paper:#f4f1e9;
-    --ink:#242522;
-    --brick:#a65d42;
-    --sage:#8b927c;
-    --muted:#6f7168;
-    --line:rgba(36,37,34,.15);
+    --ultra:#3730a3;
+    --deep:#25206f;
+    --lilac:#c7c4ff;
+    --cold:#f7f8fa;
+    --white:#ffffff;
+    --ink:#20232b;
+    --muted:#5b6070;
+    --line:#dde1e8;
   }
   *{margin:0;padding:0;box-sizing:border-box}
   html{scroll-behavior:smooth}
   body{
     font-family:"PingFang SC","Helvetica Neue","Microsoft YaHei",sans-serif;
-    background:var(--paper);color:var(--ink);line-height:1.78;
+    background:var(--cold);color:var(--ink);line-height:1.75;
     -webkit-font-smoothing:antialiased;
   }
-  h1,h2,.serif{font-family:"Songti SC","Noto Serif SC",Georgia,serif;font-weight:600}
+  h1,h2,h3{font-weight:800;line-height:1.12;letter-spacing:-.01em}
   a{color:inherit;text-decoration:none}
-  .wrap{max-width:940px;margin:0 auto;padding:0 28px}
   img,svg{display:block;max-width:100%}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 40px}
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.14em}
 
   /* 顶栏 */
-  .topbar{border-bottom:1px solid var(--line)}
-  .bar{display:flex;align-items:baseline;justify-content:space-between;padding:22px 0}
-  .brand{font-family:"Songti SC","Noto Serif SC",serif;font-size:19px;letter-spacing:4px}
-  .brand span{font-size:10px;letter-spacing:3px;color:var(--muted);margin-left:10px;font-family:inherit}
-  .bar nav{font-size:13px;color:var(--muted);letter-spacing:1px}
-  .bar nav a:hover{color:var(--brick)}
-
-  /* 小节标签 */
-  .label{
-    font-size:11px;letter-spacing:3px;color:var(--muted);text-transform:uppercase;
-    padding-bottom:10px;border-bottom:1px solid var(--line);
+  .site-head{background:var(--white);border-bottom:1px solid var(--line)}
+  .site-head .wrap{display:flex;align-items:center;justify-content:space-between;height:74px}
+  .wordmark{font-weight:800;font-size:19px;letter-spacing:-.01em}
+  .wordmark em{
+    font-style:normal;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+    font-size:11px;letter-spacing:.16em;color:var(--ultra);margin-left:12px;font-weight:500;
   }
-  section{margin-top:84px}
-  section:first-of-type{margin-top:0}
+  .nav{display:flex;gap:28px;font-size:13.5px;color:var(--muted)}
+  .nav a:hover{color:var(--ultra)}
+
+  /* 栏目编号标签 */
+  .slabel{
+    display:flex;justify-content:space-between;align-items:baseline;
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.16em;
+    font-size:11px;color:var(--ultra);
+    border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:34px;
+  }
+  .slabel span:last-child{color:var(--muted)}
+
+  /* 图片容器：悬停轻微放大 */
+  .pic{overflow:hidden;background:var(--white)}
+  .pic svg{width:100%;height:auto;transition:transform .6s ease}
+  .pic:hover svg{transform:scale(1.03)}
 
   /* 到店信息 */
-  .visit{margin-top:84px}
-  .rows{margin-top:22px}
-  .row{display:flex;gap:20px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}
+  .visit{margin-top:96px}
+  .row{display:flex;gap:24px;padding:15px 0;border-bottom:1px solid var(--line);font-size:15px}
   .row:last-child{border-bottom:none}
-  .row .lbl{flex:0 0 80px;color:var(--muted);font-size:12px;letter-spacing:2px;padding-top:4px}
-  .go{
-    display:inline-block;margin-top:22px;padding:12px 26px;
-    background:var(--ink);color:var(--paper);font-size:14px;letter-spacing:1px;
+  .row .lbl{
+    flex:0 0 96px;color:var(--muted);font-size:11px;letter-spacing:.16em;padding-top:5px;
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
   }
-  .go:hover{background:var(--brick)}
+  .go{
+    display:inline-block;margin-top:26px;padding:14px 30px;
+    background:var(--ultra);color:#fff;font-size:14px;letter-spacing:.04em;
+  }
+  .go:hover{background:var(--deep)}
 
   /* 页脚 */
-  footer{margin-top:96px;border-top:1px solid var(--line);padding:26px 0 40px;font-size:12.5px;color:var(--muted);letter-spacing:1px}
-  footer a{border-bottom:1px solid var(--line)}
-  footer a:hover{color:var(--brick)}
+  .site-foot{background:var(--deep);color:var(--lilac);margin-top:110px;padding:56px 0 44px}
+  .site-foot .big{font-size:clamp(26px,4vw,44px);font-weight:800;color:#fff;letter-spacing:-.01em}
+  .site-foot .lines{margin-top:16px;font-size:12px;letter-spacing:.16em;line-height:2}
+  .site-foot a{color:#fff;border-bottom:1px solid rgba(199,196,255,.5)}
+  .site-foot a:hover{border-color:#fff}
 
+  section{margin-top:104px}
   @media(max-width:760px){
     .wrap{padding:0 20px}
-    section{margin-top:60px}
+    section{margin-top:68px}
+    .site-head .wrap{height:64px}
+    .nav{gap:18px;font-size:13px}
   }
 
-  /* 首屏 */
-  .hero{padding:64px 0 0}
-  .hero .kind{font-size:12px;letter-spacing:3px;color:var(--sage)}
-  .hero h1{font-size:clamp(28px,5.4vw,50px);letter-spacing:4px;line-height:1.2;margin-top:14px}
-  .hero .slogan{font-family:"Songti SC","Noto Serif SC",serif;font-size:clamp(16px,2.4vw,21px);color:var(--brick);margin-top:12px}
-  .hero .sub{font-size:16px;color:#4e504a;margin-top:20px;max-width:34em}
-  .hero .shot{margin-top:36px}
-  .hero .shot svg{width:100%;height:auto}
+  .store-hero{padding:64px 0 0}
+  .store-hero .idx{
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;
+    letter-spacing:.18em;color:var(--ultra);
+  }
+  .store-hero h1{
+    margin-top:16px;font-size:clamp(34px,7vw,86px);letter-spacing:-.02em;line-height:1.1;
+  }
+  .store-hero .slogan{margin-top:18px;font-size:clamp(16px,2.2vw,22px);font-weight:600;color:var(--ultra)}
+  .store-hero .pic{margin-top:44px}
 
-  /* 空间 */
-  .space{display:grid;grid-template-columns:1.1fr 1fr;gap:32px;align-items:center;margin-top:26px}
-  .space p{font-size:15px;color:#4e504a}
-  .space p+p{margin-top:12px}
-  @media(max-width:760px){.space{grid-template-columns:1fr;gap:18px}}
+  .space{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center}
+  .space p{font-size:clamp(17px,2.1vw,21px);line-height:1.6;font-weight:500}
+  .space p + p{margin-top:18px;font-size:15.5px;font-weight:400;color:var(--muted)}
+  @media(max-width:860px){.space{grid-template-columns:1fr;gap:26px}}
 
-  /* 体验 */
-  .xp{display:grid;gap:0;margin-top:24px}
-  .xp div{padding:14px 0;border-bottom:1px solid var(--line);font-size:15px;color:#4e504a}
-  .xp div:last-child{border-bottom:none}
-  .xp div b{color:var(--ink);font-weight:600;margin-right:14px;letter-spacing:1px}
+  .xp{display:grid;grid-template-columns:repeat(3,1fr);gap:0 44px}
+  @media(max-width:860px){.xp{grid-template-columns:1fr}}
+  .xp div{padding:22px 0;border-bottom:1px solid var(--line)}
+  .xp h3{font-size:19px}
+  .xp p{margin-top:8px;font-size:15px;color:var(--muted)}
 
-  /* 近期活动 */
-  .events{margin-top:24px}
-  .events li{list-style:none;display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}
-  .events li:last-child{border-bottom:none}
-  .events li span:last-child{color:var(--muted);font-size:13px;white-space:nowrap}
-  .book{margin-top:18px;font-size:14px;color:#4e504a}
-  .book b{color:var(--brick)}
-  .footnote{margin-top:36px;font-size:14px}
-  .footnote a{color:var(--brick)}
+  .events li, .tips li{
+    list-style:none;display:flex;justify-content:space-between;gap:18px;
+    padding:14px 0;border-bottom:1px solid var(--line);font-size:15.5px;
+  }
+  .events li:last-child, .tips li:last-child{border-bottom:none}
+  .events li span:last-child, .tips li span:last-child{
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;
+    color:var(--muted);white-space:nowrap;
+  }
+  .note{margin-top:20px;font-size:15px;color:var(--muted);max-width:36em}
+  .note b{color:var(--ultra)}
 </style>
 </head>
 <body>
-<header class="topbar">
-  <div class="wrap bar">
-    <a class="brand" href="/">街遇<span>JIEYU</span></a>
-    <nav><a href="/">全部门店</a></nav>
+<header class="site-head">
+  <div class="wrap">
+    <a class="wordmark" href="/">量潮jieyu<em>街遇 JIEYU</em></a>
+    <nav class="nav">
+      <a href="/">发现</a>
+      <a href="/about.html">关于</a>
+    </nav>
   </div>
 </header>
 
 <main class="wrap">
-  <section class="hero">
-    <div class="kind">滁州 · 艺术空间</div>
-    <h1>槿·画廊·咖啡</h1>
+  <section class="store-hero">
+    <div class="idx">02 / ART SPACE · 滁州 · 南谯区同乐街道</div>
+    <h1>槿 · 画廊 · 咖啡</h1>
     <div class="slogan">画是挂着的，咖啡是热的，人是要慢下来的。</div>
-    <p class="sub">一个可以看展、喝咖啡、参与手作的艺术生活空间。开在装饰公司一楼，从「艺术家入口」走进去才算抵达。</p>
-    <div class="shot"><svg class="art" viewBox="0 0 880 440" role="img" aria-label="画廊一角：墙上挂满画、画架上摊着画布、小圆桌上一杯咖啡">
+    <div class="pic"><svg class="art" viewBox="0 0 880 440" role="img" aria-label="画廊一角：墙上挂满画、画架上摊着画布、小圆桌上一杯咖啡">
       <defs>
         <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stop-color="#f4eee1"/><stop offset="1" stop-color="#e8dfcb"/>
@@ -158,7 +182,7 @@
   </section>
 
   <section>
-    <div class="label">空间 · The Space</div>
+    <div class="slabel"><span>空间介绍</span><span>THE SPACE</span></div>
     <div class="space">
       <div class="pic"><svg viewBox="0 0 520 380" role="img" aria-label="一面挂满画作的墙，一把旧木椅">
         <rect width="520" height="380" rx="16" fill="#f2ebdc"/>
@@ -182,48 +206,64 @@
         <rect x="76" y="286" width="90" height="14" rx="5" fill="#8d6a4e"/>
       </svg></div>
       <div>
+        <p>一个开在高端私宅设计公司一楼的艺术乌托邦。从「艺术家入口」走进来，才算正式抵达。</p>
         <p>满墙画作与手工摆件，展品定期更换，逛一圈像看一场小型展。这里承接过品牌画展，也有私人订制的绘画。</p>
-        <p>软装设计师兼咖啡师，时而在研磨咖啡，时而在教客人画画。</p>
-        <p>店里有美短猫、小鹦鹉和仓鼠。</p>
+        <p>软装设计师兼咖啡师，时而在研磨咖啡，时而在教客人画画。店里有美短猫、小鹦鹉和仓鼠，能待一整天。</p>
       </div>
     </div>
   </section>
 
   <section>
-    <div class="label">体验 · What You Can Do</div>
+    <div class="slabel"><span>空间体验</span><span>WHAT YOU CAN DO</span></div>
     <div class="xp">
-      <div><b>看展</b>画作与手工摆件定期更换，每次来都有新发现</div>
-      <div><b>咖啡</b>手冲单品按周轮换，画廊拿铁的拉花每天换花样</div>
-      <div><b>手作</b>木桩画、手绘帆布包、绘画疗愈课，画完就能带走</div>
+      <div><h3>看展</h3><p>画作与手工摆件定期更换，每次来都有新发现。</p></div>
+      <div><h3>咖啡</h3><p>手冲单品按周轮换，画廊拿铁的拉花每天换花样。人均约 28 元。</p></div>
+      <div><h3>手作</h3><p>木桩画、手绘帆布包、绘画疗愈课，画完就能带走。</p></div>
     </div>
   </section>
 
   <section>
-    <div class="label">近期活动 · Happening Now</div>
+    <div class="slabel"><span>展览与活动</span><span>SHOWS &amp; EVENTS</span></div>
     <ul class="events">
       <li><span>绘画疗愈课 · 零基础可参加</span><span>常设</span></li>
       <li><span>木桩画沙龙 · 一群人围着长桌</span><span>周末</span></li>
-      <li><span>手绘包体验 · 咖啡 + 空白帆布包 + 颜料</span><span>需预约</span></li>
+      <li><span>手绘手提包体验 · 咖啡 + 空白帆布包 + 颜料</span><span>约 2 小时</span></li>
       <li><span>周三茶会 · 以茶会友</span><span>周三</span></li>
+      <li><span>艺术展览与新品发布 · 品牌画展、青年夜校、车友会</span><span>不定期</span></li>
     </ul>
-    <p class="book">预约：先打电话 <b>15215502108</b> 问一场有没有开，周末沙龙要提前约，手绘套餐预留 2 小时。</p>
-    <p class="footnote"><a href="jin-gallery-detail.html">全部出品与到店贴士 →</a></p>
+    <p class="note">这里也是团南谯区委的「青春合伙人」。想参加下一场，先打电话 <b>15215502108</b> 问一场有没有开，周末沙龙要提前约。</p>
+  </section>
+
+  <section>
+    <div class="slabel"><span>到店贴士</span><span>GOOD TO KNOW</span></div>
+    <ul class="tips">
+      <li><span>第一次来大概率会绕路，建议直接导航「醒山装饰」</span><span>找路</span></li>
+      <li><span>到店前先电话确认营业与手作体验是否开课</span><span>确认</span></li>
+      <li><span>周末沙龙需提前预约，手绘套餐预留 2 小时</span><span>预约</span></li>
+      <li><span>店内无专属停车位，自驾请提前找周边车位</span><span>停车</span></li>
+    </ul>
   </section>
 
   <section class="visit">
-    <div class="label">到店 · Visit</div>
+    <div class="slabel"><span>到店信息</span><span>VISIT</span></div>
     <div class="rows">
       <div class="row"><span class="lbl">地址</span><div>南谯区同乐街道琴轩东路 S108 号，醒山装饰一楼<br>（从「艺术家入口」进入）</div></div>
       <div class="row"><span class="lbl">参照</span><div>正荣府北门附近</div></div>
-      <div class="row"><span class="lbl">营业</span><div>每日 09:00 – 22:00</div></div>
-      <div class="row"><span class="lbl">电话</span><div>15215502108</div></div>
+      <div class="row"><span class="lbl">营业时间</span><div>每日 09:00 – 22:00</div></div>
+      <div class="row"><span class="lbl">电话</span><div><a href="tel:15215502108">15215502108</a></div></div>
+      <div class="row"><span class="lbl">预约</span><div>沙龙与手作体验提前打电话预约</div></div>
     </div>
-    <a class="go" href="https://uri.amap.com/search?keyword=%E9%94%A6%C2%B7%E7%94%BB%E5%BB%8A%C2%B7%E5%92%96%E5%95%A1%20%E6%BB%81%E5%B7%9E%20%E6%82%A6%E5%B1%B1%E8%A3%85%E9%A5%B0" target="_blank" rel="noopener">在高德地图里导航</a>
+    <a class="go" href="https://uri.amap.com/search?keyword=%E9%94%A6%C2%B7%E7%94%BB%E5%BB%8A%C2%B7%E5%92%96%E5%95%A1%20%E6%BB%81%E5%B7%9E%20%E6%82%A6%E5%B1%B1%E8%A3%85%E9%A5%B0" target="_blank" rel="noopener">在高德地图里打开地图</a>
   </section>
 </main>
 
-<footer>
-  <div class="wrap">街遇 JIEYU · 量潮旗下品牌 · <a href="/">更多门店</a></div>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="big">街上见。</div>
+    <div class="lines">
+      JIEYU · A QUANTTIDE PROJECT · <a href="/">返回发现</a>
+    </div>
+  </div>
 </footer>
 </body>
 </html>
