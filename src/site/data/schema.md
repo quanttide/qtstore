@@ -1,6 +1,6 @@
 # 门店数据规范
 
-门店数据一处一份：`data/stores.json` 是唯一事实源。门店列表页（`index.html`）运行时读它，门店主页由 `build.py` 读它生成。改数据只改这个文件，然后重新跑 `python3 build.py`。
+门店数据一处一份：`data/stores.json` 是唯一事实源。门店列表页（`index.html`）运行时读它。改数据只改这个文件。
 
 ## 字段
 
