@@ -2,93 +2,173 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>量潮门店中心 · 给门店一个可分享的数字门面</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>量潮门店中心 | 发现身边值得去的地方</title>
+<meta name="description" content="量潮门店中心：滁州独立门店的目录与入口，每家门店一页，信息以核实为准。">
 <style>
-  *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
-    background:#f5f7f8; color:#1a1a1a; line-height:1.6;
-    padding:0 0 32px;
+  :root{
+    --ink:#241812;
+    --paper:#f7f3ea;
+    --paper-2:#efe8d8;
+    --accent:#9c6b4f;
+    --caramel:#c8873f;
+    --muted:#8a7f70;
+    --line:rgba(43,38,34,.13);
   }
-  .wrap { max-width:480px; margin:0 auto; padding:0 20px; }
-
-  /* 首屏 */
-  .brand { padding:40px 0 8px; }
-  .brand .logo { font-size:20px; font-weight:700; letter-spacing:-.02em; }
-  .brand .logo span { color:#8a8a8a; font-weight:400; }
-  .brand .tagline { font-size:13px; color:#777; margin-top:6px; }
-
-  .statement { font-size:27px; font-weight:700; line-height:1.35; letter-spacing:-.02em; margin:34px 0 40px; }
-  .statement .hl { color:#2c7a4d; }
-
-  /* 三节 */
-  .section { padding:18px 0; border-top:1px solid #e4e8ea; }
-  .section h2 { font-size:15px; font-weight:600; }
-  .section p { font-size:14px; color:#5c6369; margin-top:6px; }
-  .section .num { font-size:11px; color:#b0b8bd; letter-spacing:.08em; display:block; margin-bottom:4px; }
-
-  /* 已收录门店 */
-  .store {
-    display:block; text-decoration:none; color:inherit;
-    background:#fff; border-radius:14px; padding:16px 18px;
-    margin-top:12px; box-shadow:0 2px 10px rgba(0,0,0,.05);
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    font-family:"PingFang SC","Microsoft YaHei",sans-serif;
+    color:var(--ink);background:var(--paper);line-height:1.7;
+    -webkit-font-smoothing:antialiased;
   }
-  .store:active { opacity:.9; }
-  .store .name { font-size:16px; font-weight:600; }
-  .store .name .branch { font-size:13px; font-weight:400; color:#666; margin-left:6px; }
-  .store .meta { font-size:12px; color:#888; margin-top:4px; }
-  .store .desc { font-size:13px; color:#444; margin-top:8px; }
-  .store .go { font-size:13px; color:#2c7a4d; margin-top:10px; display:block; }
+  a{color:inherit;text-decoration:none}
+  main{max-width:900px;margin:0 auto;padding:0 24px 60px}
 
-  .foot { text-align:center; font-size:12px; color:#bbb; margin-top:40px; }
+  /* ===== 头 ===== */
+  header.hero{padding:78px 0 56px;text-align:center}
+  .hero h1{font-size:clamp(30px,5.4vw,48px);letter-spacing:1px;line-height:1.2}
+  .hero p{margin-top:16px;font-size:15px;color:var(--muted);letter-spacing:1px}
+
+  /* ===== 精选门店 ===== */
+  .sec-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:20px}
+  .sec-head h2{font-size:19px;letter-spacing:2px}
+  .sec-head span{font-size:12px;color:var(--muted);letter-spacing:1px}
+  .picks{display:grid;gap:22px}
+  .store{
+    display:block;background:#fff;border:1px solid var(--line);border-radius:20px;
+    overflow:hidden;transition:transform .22s,box-shadow .22s;
+  }
+  .store:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(43,38,34,.11)}
+  .store .pic{display:block}
+  .store .pic svg{width:100%;height:auto;display:block}
+  .store .txt{padding:22px 26px 26px}
+  .store h3{font-size:20px;letter-spacing:1px}
+  .store h3 span{font-size:12px;color:var(--muted);font-weight:400;letter-spacing:1px;margin-left:10px}
+  .store .meta{margin-top:8px;font-size:12.5px;color:var(--accent);letter-spacing:1px}
+  .store p{margin-top:12px;font-size:15px;color:#5c4c3e}
+  .store .go{display:inline-block;margin-top:16px;font-size:14px;color:var(--accent)}
+
+  /* ===== 页脚 ===== */
+  footer{
+    margin-top:56px;padding-top:24px;border-top:1px solid var(--line);
+    text-align:center;font-size:12.5px;color:var(--muted);letter-spacing:1px;
+  }
+  footer a{color:var(--accent);border-bottom:1px solid rgba(156,107,79,.35)}
+  footer p+p{margin-top:6px}
 </style>
 </head>
 <body>
-<div class="wrap">
+<main>
 
-  <div class="brand">
-    <div class="logo">量潮<span>门店中心</span></div>
-    <div class="tagline">给门店一个可分享的数字门面</div>
+  <header class="hero">
+    <h1>发现身边值得去的地方。</h1>
+    <p>量潮门店 · 真实信息 · 独立门店主页</p>
+  </header>
+
+  <div class="sec-head">
+    <h2>精选门店</h2>
+    <span>滁州 · 收录 2 家</span>
   </div>
 
-  <div class="statement">
-    让客人<br>
-    看一眼就相信，<br>
-    到了就<span class="hl">找到</span>。
-  </div>
+  <section class="picks">
 
-  <div class="section">
-    <span class="num">01</span>
-    <h2>一个门店一页</h2>
-    <p>只放营业时间、地址、电话、人均、空间这些客观信息。无广告，纯事实。</p>
-  </div>
-
-  <div class="section">
-    <span class="num">02</span>
-    <h2>没核实就不写</h2>
-    <p>拿不准的字段空着，显示「待确认」，不编也不估算。</p>
-  </div>
-
-  <div class="section">
-    <span class="num">03</span>
-    <h2>已经收录</h2>
     <a class="store" href="stores/sofa-coffee.html">
-      <div class="name">SOFA COFFEE<span class="branch">悦达889店</span></div>
-      <div class="meta">滁州 · 老城 · 南湖片区 · 咖啡馆 · 人均约 36 元</div>
-      <div class="desc">复古美式空间，日咖夜酒，营业到凌晨 1 点；招牌冰拿铁与手作甜品，入夜有民谣现场。</div>
-      <span class="go">看看这家门店 →</span>
+      <span class="pic">
+        <svg viewBox="0 0 900 300" role="img" aria-label="SOFA COFFEE：复古美式空间里的沙发与吊灯">
+          <defs>
+            <linearGradient id="sw" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#4d3624"/><stop offset="1" stop-color="#2b1d14"/>
+            </linearGradient>
+            <radialGradient id="sg" cx="72%" cy="24%" r="58%">
+              <stop offset="0" stop-color="#f0c179" stop-opacity=".55"/>
+              <stop offset="1" stop-color="#f0c179" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="sd" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#f7e6c4"/><stop offset="1" stop-color="#dfc091"/>
+            </linearGradient>
+          </defs>
+          <rect width="900" height="300" fill="url(#sw)"/>
+          <rect width="900" height="300" fill="url(#sg)"/>
+          <rect x="60" y="42" width="118" height="150" rx="4" fill="url(#sd)"/>
+          <g stroke="#3b2a1e" stroke-width="5">
+            <line x1="119" y1="42" x2="119" y2="192"/><line x1="60" y1="118" x2="178" y2="118"/>
+          </g>
+          <rect x="60" y="42" width="118" height="150" rx="4" fill="none" stroke="#3b2a1e" stroke-width="6"/>
+          <rect x="238" y="56" width="86" height="110" rx="3" fill="#e7d3b5" fill-opacity=".9"/>
+          <rect x="246" y="64" width="70" height="94" rx="2" fill="#6f4e37"/>
+          <circle cx="281" cy="104" r="19" fill="#c8873f" fill-opacity=".85"/>
+          <line x1="600" y1="0" x2="600" y2="86" stroke="#c8873f" stroke-opacity=".45" stroke-width="2"/>
+          <path d="M574 114 Q600 78 626 114 Z" fill="#c8873f"/>
+          <circle cx="600" cy="130" r="22" fill="#f5d9a0" fill-opacity=".45"/>
+          <rect x="360" y="172" width="280" height="78" rx="20" fill="#8d5730"/>
+          <rect x="376" y="126" width="116" height="64" rx="16" fill="#b1713f"/>
+          <rect x="508" y="126" width="116" height="64" rx="16" fill="#b1713f"/>
+          <rect x="330" y="158" width="50" height="92" rx="18" fill="#7a4a2b"/>
+          <rect x="620" y="158" width="50" height="92" rx="18" fill="#7a4a2b"/>
+          <rect x="386" y="212" width="46" height="42" rx="9" fill="#c8873f" fill-opacity=".85"/>
+          <rect x="506" y="210" width="48" height="44" rx="9" fill="#e7d3b5" fill-opacity=".55"/>
+          <ellipse cx="782" cy="238" rx="48" ry="13" fill="#6f4e37"/>
+          <rect x="777" y="238" width="10" height="52" fill="#4a3423"/>
+          <rect x="760" y="190" width="42" height="32" rx="7" fill="#f4e9d8"/>
+          <ellipse cx="781" cy="192" rx="21" ry="6" fill="#6f4e37"/>
+          <path d="M770 176 q6 -12 0 -22 M790 176 q6 -12 0 -22" stroke="#f4e9d8" stroke-opacity=".5" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <rect y="262" width="900" height="38" fill="#241812"/>
+          <ellipse cx="500" cy="276" rx="220" ry="14" fill="#c8873f" fill-opacity=".16"/>
+        </svg>
+      </span>
+      <span class="txt">
+        <h3>SOFA COFFEE<span>悦达889店</span></h3>
+        <div class="meta">咖啡馆 · 滁州 · 人均约 ¥36</div>
+        <p>复古美式空间，日咖夜酒。靠进沙发，把时间调成自己喜欢的节奏。</p>
+        <span class="go">查看门店详情 →</span>
+      </span>
     </a>
+
     <a class="store" href="stores/jin-gallery.html">
-      <div class="name">槿·画廊·咖啡</div>
-      <div class="meta">滁州 · 南谯 · 同乐街道 · 画廊咖啡 · 人均约 28 元</div>
-      <div class="desc">画廊 × 咖啡 × 手作坊：满墙画作与手工摆件，手冲按周轮换，周末有木桩画、手绘包沙龙；店里有猫、鹦鹉和仓鼠。</div>
-      <span class="go">看看这家门店 →</span>
+      <span class="pic">
+        <svg viewBox="0 0 900 300" role="img" aria-label="槿·画廊·咖啡：挂满画的墙面与画架">
+          <defs>
+            <linearGradient id="jw" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#f4eee1"/><stop offset="1" stop-color="#e8dfcb"/>
+            </linearGradient>
+          </defs>
+          <rect width="900" height="300" fill="url(#jw)"/>
+          <rect x="60" y="40" width="124" height="158" fill="#fff" stroke="#c9bda3" stroke-width="6"/>
+          <rect x="76" y="56" width="92" height="126" fill="#dfe6d3"/>
+          <path d="M76 154 L110 106 L144 148 L168 128 L168 182 L76 182 Z" fill="#6b7f5e" fill-opacity=".82"/>
+          <circle cx="112" cy="86" r="14" fill="#c98a5e" fill-opacity=".88"/>
+          <rect x="216" y="66" width="100" height="118" fill="#fff" stroke="#c9bda3" stroke-width="6"/>
+          <rect x="230" y="80" width="72" height="90" fill="#f0d9b8"/>
+          <circle cx="266" cy="124" r="26" fill="#9c6b4f" fill-opacity=".75"/>
+          <rect x="348" y="34" width="112" height="86" fill="#fff" stroke="#c9bda3" stroke-width="6"/>
+          <rect x="362" y="48" width="84" height="58" fill="#e5ded0"/>
+          <path d="M362 92 q22 -28 42 0 q22 28 42 -6" stroke="#9c6b4f" stroke-width="5" fill="none"/>
+          <line x1="592" y1="228" x2="570" y2="280" stroke="#a2836a" stroke-width="7" stroke-linecap="round"/>
+          <line x1="634" y1="228" x2="656" y2="280" stroke="#a2836a" stroke-width="7" stroke-linecap="round"/>
+          <rect x="566" y="176" width="92" height="66" fill="#fff" stroke="#c9bda3" stroke-width="5"/>
+          <path d="M566 222 q22 -24 46 0 q22 24 44 -8" stroke="#c98a5e" stroke-width="5" fill="none"/>
+          <ellipse cx="762" cy="230" rx="72" ry="16" fill="#d8cdb6"/>
+          <rect x="757" y="230" width="10" height="50" fill="#c9bda3"/>
+          <rect x="738" y="196" width="42" height="32" rx="7" fill="#fff"/>
+          <ellipse cx="759" cy="198" rx="21" ry="6" fill="#9c6b4f"/>
+          <path d="M748 182 q6 -12 0 -22 M768 182 q6 -12 0 -22" stroke="#b9ab90" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <rect y="280" width="900" height="20" fill="#e2d9c4"/>
+        </svg>
+      </span>
+      <span class="txt">
+        <h3>槿·画廊·咖啡</h3>
+        <div class="meta">画廊咖啡 · 滁州 · 人均约 ¥28</div>
+        <p>一个可以看展、喝咖啡、做手作的空间。墙上的画会换，周末围着长桌画画。</p>
+        <span class="go">查看门店详情 →</span>
+      </span>
     </a>
-  </div>
 
-  <div class="foot">由 量潮门店中心 提供 · store.quanttide.com</div>
+  </section>
 
-</div>
+  <footer>
+    <p>量潮门店中心 · 每家门店独立展示，信息以核实为准。</p>
+    <p><a href="about.html">门店中心怎么收录信息 →</a></p>
+  </footer>
+</main>
 </body>
 </html>

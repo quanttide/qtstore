@@ -1,12 +1,13 @@
 # 站点源码
 
-量潮门店中心的正式站点：`index.html` 是一页宣传页，讲清门店中心做什么、给谁用、已经收录了哪家店；每家门店一页，放在 `stores/`。
+量潮门店中心的正式站点，分三层：`index.html` 是门店目录（发现门店），`stores/{id}.html` 是门店页（判断要不要去），`about.html` 是平台说明（信息可信度）。
 
 ## 目录
 
 ```
 src/site/
-├── index.html            # 宣传页（静态，不读数据）
+├── index.html            # 门店目录与发现入口（精选门店）
+├── about.html            # 平台说明：信息怎么收录、怎么更新
 ├── 404.html
 ├── stores/                    # 门店页（手写单文件 HTML）
 │   ├── sofa-coffee.html       # SOFA COFFEE 首页：主视觉 / 核心体验 / 值得关注 / 到店
