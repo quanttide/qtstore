@@ -12,7 +12,9 @@
 
 ### 变更
 
+- 收录第二家门店 槿·画廊·咖啡：`stores/jin-gallery.html` 门店宣传页、`data/stores.json` 条目、宣传页「已经收录」加卡；流水线恢复上传 `stores/`
 - `index.html` 重新做成宣传页：量潮门店中心做什么、没核实就不写、已收录 SOFA COFFEE 悦达889店（链到实验室上线位）
+- 删去 `src/site/.gitignore`：`stores/` 不再是要忽略的构建产物，改为入库的门店宣传页
 - SOFA COFFEE（悦达889店）的信息与门店页模板移至实验室 `quanttide-store-lab` 的 `src/lite/`，重做为门店宣传站
 - 删去 `build.py` 与 `templates/store.html`，流水线不再构建、上传 `stores/`
 

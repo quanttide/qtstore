@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>槿·画廊·咖啡 | 滁州 · 画廊 × 咖啡 × 手作坊</title>
+<style>
+  :root{
+    --ink:#2b2622;
+    --paper:#f7f3ea;
+    --paper-2:#efe8d8;
+    --accent:#9c6b4f;
+    --accent-2:#c98a5e;
+    --green:#6b7f5e;
+    --line:rgba(43,38,34,.14);
+    --shadow:0 10px 30px rgba(43,38,34,.08);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"PingFang SC","Microsoft YaHei","WenQuanYi Micro Hei",sans-serif;
+    color:var(--ink);
+    background:var(--paper);
+    line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+  }
+  /* ===== 顶部导航 ===== */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(247,243,234,.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    max-width:1080px;margin:0 auto;padding:14px 24px;
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+  }
+  .logo{font-weight:700;letter-spacing:2px;font-size:18px}
+  .logo small{font-weight:400;letter-spacing:1px;font-size:11px;color:var(--accent);display:block;margin-top:2px}
+  .nav a{color:var(--ink);text-decoration:none;font-size:14px;margin-left:22px;opacity:.8;transition:.2s}
+  .nav a:hover{opacity:1;color:var(--accent)}
+  .nav-links{display:flex;align-items:center}
+  @media(max-width:640px){.nav-links{display:none}}
+
+  /* ===== Hero ===== */
+  .hero{
+    position:relative;overflow:hidden;
+    padding:90px 24px 80px;
+    text-align:center;
+    background:
+      radial-gradient(1200px 400px at 50% -10%,rgba(201,138,94,.18),transparent 60%),
+      linear-gradient(180deg,#f3ead6,#f7f3ea);
+  }
+  .hero::before,.hero::after{
+    content:"";position:absolute;border-radius:50%;filter:blur(2px);opacity:.5;
+  }
+  .hero::before{width:220px;height:220px;background:#e6d3b3;top:-60px;right:-40px}
+  .hero::after{width:160px;height:160px;background:#d9e2cf;bottom:-40px;left:-30px}
+  .hero-inner{position:relative;z-index:2;max-width:760px;margin:0 auto}
+  .badge{
+    display:inline-block;font-size:12px;letter-spacing:2px;
+    padding:5px 14px;border:1px solid var(--accent);color:var(--accent);
+    border-radius:999px;margin-bottom:22px;
+  }
+  .hero h1{
+    font-size:clamp(30px,5vw,48px);line-height:1.2;font-weight:800;letter-spacing:1px;
+  }
+  .hero h1 span{color:var(--accent)}
+  .hero .slogan{
+    margin:20px auto 8px;font-size:clamp(15px,2.2vw,18px);color:#5d554c;max-width:520px;
+  }
+  .hero .quote{
+    font-style:italic;color:#8a7f70;font-size:14px;margin-top:14px;
+  }
+  .hero-btns{margin-top:32px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .btn{
+    display:inline-block;padding:12px 26px;border-radius:999px;font-size:14px;
+    text-decoration:none;transition:.25s;font-weight:600;
+  }
+  .btn-primary{background:var(--ink);color:#fff}
+  .btn-primary:hover{background:var(--accent);transform:translateY(-2px);box-shadow:var(--shadow)}
+  .btn-ghost{border:1px solid var(--line);color:var(--ink)}
+  .btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+
+  /* ===== 通用区块 ===== */
+  section{max-width:1080px;margin:0 auto;padding:70px 24px}
+  .sec-head{text-align:center;margin-bottom:44px}
+  .sec-head .tag{font-size:12px;letter-spacing:3px;color:var(--accent);text-transform:uppercase}
+  .sec-head h2{font-size:clamp(24px,3.5vw,34px);margin-top:8px;letter-spacing:1px}
+  .sec-head p{color:#7a7062;font-size:14px;margin-top:10px}
+
+  /* ===== 关于 ===== */
+  .about-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center}
+  @media(max-width:820px){.about-grid{grid-template-columns:1fr;gap:28px}}
+  .about-text p{color:#5d554c;font-size:15px;margin-bottom:16px}
+  .about-text .hl{color:var(--accent);font-weight:600}
+  .feature-list{list-style:none}
+  .feature-list li{
+    padding:14px 0;border-bottom:1px dashed var(--line);
+    display:flex;gap:12px;align-items:flex-start;font-size:14px;color:#5d554c;
+  }
+  .feature-list li:last-child{border:none}
+  .feature-list .ico{
+    flex:0 0 34px;height:34px;border-radius:10px;background:var(--paper-2);
+    display:flex;align-items:center;justify-content:center;font-size:16px;
+  }
+  .art-card{
+    background:linear-gradient(135deg,#e9dfc8,#f4efe1);
+    border:1px solid var(--line);border-radius:18px;padding:30px;
+    box-shadow:var(--shadow);
+  }
+  .art-card .frame{
+    background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px;
+    aspect-ratio:4/3;display:flex;flex-direction:column;justify-content:space-between;
+  }
+  .art-card .frame .brush{font-size:40px}
+  .art-card .frame .cap{font-size:12px;color:#a39a89;letter-spacing:1px}
+  .art-card p{font-size:13px;color:#7a7062;margin-top:14px;text-align:center}
+
+  /* ===== 三合一业态 ===== */
+  .mix{background:var(--paper-2);border-radius:22px;padding:44px 26px;margin:0 -6px}
+  .mix-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  @media(max-width:760px){.mix-grid{grid-template-columns:1fr}}
+  .mix-card{
+    background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px;
+    transition:.25s;
+  }
+  .mix-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+  .mix-card .emoji{font-size:30px}
+  .mix-card h3{margin:10px 0 8px;font-size:18px}
+  .mix-card p{font-size:13.5px;color:#7a7062}
+
+  /* ===== 菜单 ===== */
+  .menu-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  @media(max-width:720px){.menu-grid{grid-template-columns:1fr}}
+  .menu-item{
+    display:flex;justify-content:space-between;align-items:baseline;gap:14px;
+    padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:#fff;
+  }
+  .menu-item .name{font-weight:600;font-size:15px}
+  .menu-item .desc{font-size:12.5px;color:#918879;margin-top:3px}
+  .menu-item .tagx{
+    font-size:11px;padding:2px 8px;border-radius:999px;
+    background:#eef3e8;color:var(--green);white-space:nowrap;
+  }
+  .menu-note{font-size:12px;color:#a39a89;margin-top:18px;text-align:center}
+
+  /* ===== 活动 ===== */
+  .events{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:760px;margin:0 auto}
+  .event-pill{
+    font-size:13px;padding:8px 16px;border-radius:999px;
+    background:#fff;border:1px solid var(--line);color:#5d554c;
+  }
+  .event-pill.hot{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+  /* ===== 口碑（两面） ===== */
+  .voice-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  @media(max-width:720px){.voice-grid{grid-template-columns:1fr}}
+  .voice-box{border-radius:14px;padding:22px;border:1px solid var(--line)}
+  .voice-box.good{background:#f0f5ea}
+  .voice-box.bad{background:#f9efe9}
+  .voice-box h3{font-size:16px;margin-bottom:12px}
+  .voice-box ul{list-style:none}
+  .voice-box li{font-size:13.5px;padding:7px 0;color:#5d554c;border-bottom:1px dashed rgba(0,0,0,.06)}
+  .voice-box li:last-child{border:none}
+  .voice-box li::before{content:"·";color:var(--accent);font-weight:700;margin-right:6px}
+
+  /* ===== 信息 / 地图 ===== */
+  .info-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  @media(max-width:760px){.info-grid{grid-template-columns:1fr}}
+  .info-card{border:1px solid var(--line);border-radius:14px;padding:22px;background:#fff}
+  .info-card h3{font-size:16px;margin-bottom:14px}
+  .info-row{display:flex;gap:10px;font-size:14px;color:#5d554c;padding:8px 0;border-bottom:1px dashed var(--line)}
+  .info-row:last-child{border:none}
+  .info-row b{flex:0 0 68px;color:var(--ink)}
+  .map-box{
+    border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#ece5d3;
+    min-height:240px;display:flex;align-items:center;justify-content:center;position:relative;
+  }
+  .map-box .pin{text-align:center;color:#7a7062;font-size:13px;padding:20px}
+  .map-box .pin .big{font-size:34px;margin-bottom:6px}
+  .tips{
+    margin-top:18px;background:#fdf6e7;border:1px dashed #e0cfa3;border-radius:12px;
+    padding:14px 16px;font-size:13px;color:#7a6a45;
+  }
+  .tips b{color:#a87c1f}
+
+  /* ===== 页脚 ===== */
+  footer{border-top:1px solid var(--line);background:#efe8d8;padding:34px 24px;text-align:center}
+  footer .f-logo{font-weight:700;letter-spacing:2px;font-size:16px}
+  footer p{font-size:12.5px;color:#8a7f70;margin-top:8px}
+  footer .f-links{margin-top:14px;font-size:12px;color:#a39a89}
+</style>
+</head>
+<body>
+
+<!-- 导航 -->
+<header>
+  <div class="nav">
+    <div class="logo">槿·画廊·咖啡<small>GALLERY · COFFEE · 滁州</small></div>
+    <nav class="nav-links">
+      <a href="#about">关于我们</a>
+      <a href="#menu">饮品手作</a>
+      <a href="#events">活动</a>
+      <a href="#voice">真实口碑</a>
+      <a href="#visit">到店</a>
+    </nav>
+  </div>
+</header>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-inner">
+    <span class="badge">滁州 · 画廊咖啡集合空间</span>
+    <h1>画是挂着的，咖啡是热的<br><span>人是要慢下来的</span></h1>
+    <p class="slogan">开在装修公司里的艺术乌托邦 —— 画廊 × 咖啡 × 手作坊，一杯咖啡的时间，够你发会儿呆。</p>
+    <p class="quote">“怎么可能在哪喝咖啡都一样？还能享受艺术和审美的熏陶。”</p>
+    <div class="hero-btns">
+      <a class="btn btn-primary" href="#visit">导航到店</a>
+      <a class="btn btn-ghost" href="#menu">看看喝什么</a>
+    </div>
+  </div>
+</section>
+
+<!-- 关于 -->
+<section id="about">
+  <div class="sec-head">
+    <div class="tag">About</div>
+    <h2>一家不像咖啡馆的咖啡馆</h2>
+    <p>它藏在“醒山装饰”一楼，从“艺术家入口”走进来，才算正式抵达。</p>
+  </div>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>这里不是常规咖啡馆，而是把 <span class="hl">高端私宅设计公司</span> 的办公空间，开放成了「画廊 + 咖啡 + 手作坊」的复合场所。软装设计师兼咖啡师，时而在研磨咖啡，时而在教客人画画；</p>
+      <p>墙上的画 <span class="hl">会换</span>，酒 <span class="hl">会开</span>，周末常有木桩画、手绘包的沙龙，一群人围着长桌，颜料蹭到手上也不在意。它也是团南谯区委的“青春合伙人”，办过青年夜校、绘画疗愈、歌友会、茶会。</p>
+      <ul class="feature-list">
+        <li><span class="ico">🖼</span><div>展品与陈设定期更换，每次来都有新发现</div></li>
+        <li><span class="ico">🎨</span><div>可画画、读书、观河，也能包场做小型活动</div></li>
+        <li><span class="ico">🐈</span><div>店里有美短猫、小鹦鹉和仓鼠，爱宠人士友好</div></li>
+        <li><span class="ico">🕰</span><div>每日 09:00–22:00，适合独处、小聚、拍照</div></li>
+      </ul>
+    </div>
+    <div class="art-card">
+      <div class="frame">
+        <div class="brush">🖌</div>
+        <div class="cap">GALLERY · COFFEE</div>
+      </div>
+      <p>“在皖东大地、琅琊山下，打造滁州独一无二的城市会客厅。”</p>
+    </div>
+  </div>
+</section>
+
+<!-- 三合一业态 -->
+<section>
+  <div class="mix">
+    <div class="sec-head">
+      <div class="tag">Space</div>
+      <h2>一间店，三种身份</h2>
+    </div>
+    <div class="mix-grid">
+      <div class="mix-card">
+        <div class="emoji">☕</div>
+        <h3>咖啡馆</h3>
+        <p>手冲单品按周轮换，拿铁拉花每天换花样，也有无咖气泡饮，坐得住一下午。</p>
+      </div>
+      <div class="mix-card">
+        <div class="emoji">🖼</div>
+        <h3>画廊</h3>
+        <p>满墙画作与手工摆件，承接过品牌画展、私人订制高端绘画，逛一圈像看小型展。</p>
+      </div>
+      <div class="mix-card">
+        <div class="emoji">✋</div>
+        <h3>手作坊</h3>
+        <p>木桩画、手绘帆布包、绘画疗愈课，周末沙龙开放预约，画完就能带走。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 菜单 -->
+<section id="menu">
+  <div class="sec-head">
+    <div class="tag">Menu</div>
+    <h2>今天喝点什么</h2>
+    <p>以下为店内常见出品方向，具体供应与价格以到店为准。</p>
+  </div>
+  <div class="menu-grid">
+    <div class="menu-item">
+      <div><div class="name">槿·手冲</div><div class="desc">单品豆按周轮换，酸度柔和</div></div>
+      <span class="tagx">单品</span>
+    </div>
+    <div class="menu-item">
+      <div><div class="name">画廊拿铁</div><div class="desc">奶泡拉花每天换花样</div></div>
+      <span class="tagx">招牌</span>
+    </div>
+    <div class="menu-item">
+      <div><div class="name">艺术家气泡</div><div class="desc">柠檬 + 接骨木花，无咖也清爽</div></div>
+      <span class="tagx">无咖</span>
+    </div>
+    <div class="menu-item">
+      <div><div class="name">手绘手提包体验</div><div class="desc">咖啡 + 空白帆布包 + 颜料，画完带走</div></div>
+      <span class="tagx">体验</span>
+    </div>
+  </div>
+  <p class="menu-note">人均约 ¥28｜曾有“小吃拼盘 + 拿铁 ¥38”下午茶团购，是否仍在售以到店为准</p>
+</section>
+
+<!-- 活动 -->
+<section id="events">
+  <div class="sec-head">
+    <div class="tag">Events</div>
+    <h2>这里从不缺热闹</h2>
+    <p>往期活动剪影 —— 你也可以成为下一场的主角。</p>
+  </div>
+  <div class="events">
+    <span class="event-pill hot">绘画疗愈课</span>
+    <span class="event-pill">木桩画沙龙</span>
+    <span class="event-pill">手绘包体验</span>
+    <span class="event-pill">周三茶会</span>
+    <span class="event-pill">张国荣歌友会</span>
+    <span class="event-pill">母亲节特辑</span>
+    <span class="event-pill">青年夜校</span>
+    <span class="event-pill">品牌车友会</span>
+    <span class="event-pill">新品发布会</span>
+    <span class="event-pill">高考助力</span>
+  </div>
+</section>
+
+<!-- 口碑 -->
+<section id="voice">
+  <div class="sec-head">
+    <div class="tag">Reviews</div>
+    <h2>真实口碑，好坏都给你看</h2>
+    <p>综合平台评价整理，帮你预期管理。</p>
+  </div>
+  <div class="voice-grid">
+    <div class="voice-box good">
+      <h3>👍 被夸的点</h3>
+      <ul>
+        <li>环境文艺出片，满墙画与角落陈设“眼睛停不住”</li>
+        <li>老板 / 咖啡师热情，有客人打翻咖啡主动说重做</li>
+        <li>有美短猫、鹦鹉、仓鼠，遛娃撸宠都合适</li>
+        <li>空间复合：画室、展厅、茶室、咖啡区都能待</li>
+        <li>能待一整天，适合发呆、看书、朋友小聚</li>
+      </ul>
+    </div>
+    <div class="voice-box bad">
+      <h3>⚠️ 被吐槽的点</h3>
+      <ul>
+        <li>位置难找、地址描述不清晰，容易绕路</li>
+        <li>没有停车位，开车前往需提前规划</li>
+        <li>空间偏小，桌椅陈设偏旧、略显凌乱</li>
+        <li>咖啡属氛围型，专业度中规中矩</li>
+        <li>部分团购不主动推，价格感知略高</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 到店信息 -->
+<section id="visit">
+  <div class="sec-head">
+    <div class="tag">Visit</div>
+    <h2>来找我们</h2>
+    <p>第一次来大概率会绕路，建议直接导航“醒山装饰”。</p>
+  </div>
+  <div class="info-grid">
+    <div class="info-card">
+      <h3>📍 店铺信息</h3>
+      <div class="info-row"><b>店名</b><span>槿·画廊·咖啡</span></div>
+      <div class="info-row"><b>地址</b><span>滁州市南谯区同乐街道琴轩东路 S108 号，醒山装饰一楼（从“艺术家入口”进入）</span></div>
+      <div class="info-row"><b>参照</b><span>正荣府北门附近 · 同乐街道</span></div>
+      <div class="info-row"><b>时间</b><span>每日 09:00 – 22:00</span></div>
+      <div class="info-row"><b>电话</b><span>15215502108（到店咨询 / 活动预约）</span></div>
+      <div class="info-row"><b>评分</b><span>平台评分 4.3 · 人均约 ¥28</span></div>
+    </div>
+    <div class="map-box">
+      <div class="pin">
+        <div class="big">🗺</div>
+        <div>滁州 · 南谯区 · 琴轩东路 S108</div>
+        <div style="margin-top:6px;font-size:12px;color:#a39a89">醒山装饰一楼 · 艺术家入口</div>
+      </div>
+    </div>
+  </div>
+  <div class="tips">
+    <b>到店贴士：</b>① 建议先电话确认营业与手绘体验是否开课；② 周末沙龙需提前预约，手绘套餐建议预留 2 小时；③ 自驾请提前找好周边停车点，店内无专属车位。
+  </div>
+</section>
+
+<!-- 页脚 -->
+<footer>
+  <div class="f-logo">槿·画廊·咖啡</div>
+  <p>画是挂着的，咖啡是热的，人是要慢下来的。</p>
+  <p class="f-links">滁州市南谯区同乐街道琴轩东路 S108 号 · 醒山装饰一楼 · 09:00–22:00</p>
+</footer>
+
+</body>
+</html>
