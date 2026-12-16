@@ -36,7 +36,6 @@ def main():
         sys.exit(1)
 
     card_tpl = (ROOT / "templates" / "store.html").read_text(encoding="utf-8")
-    faq_tpl = (ROOT / "templates" / "store-faq.html").read_text(encoding="utf-8")
     updated = date.today().strftime("%Y-%m")
 
     OUT.mkdir(exist_ok=True)
@@ -49,26 +48,9 @@ def main():
         store_json = json.dumps(s, ensure_ascii=False, indent=2)
         card = card_tpl.replace("{{STORE_JSON}}", store_json)
         card = card.replace("{{name}}", s["name"])
-        card = card.replace("{{faq_href}}", f"{s['id']}-faq.html")
         card = card.replace("{{UPDATED}}", updated)
         (OUT / f"{s['id']}.html").write_text(card, encoding="utf-8")
         print(f"生成 stores/{s['id']}.html")
-
-        if s.get("faq"):
-            faq_page = faq_tpl.replace("{{name}}", s["name"])
-            faq_page = faq_page.replace(
-                "{{FAQ_JSON}}", json.dumps(s["faq"], ensure_ascii=False, indent=2)
-            )
-            if s.get("phone"):
-                hint = (
-                    '<div class="hint">找不到答案？直接打电话问老板 👉 '
-                    f'<a href="tel:{s["phone"]}" style="color:#2c7a4d;font-weight:500;">{s["phone"]}</a></div>'
-                )
-            else:
-                hint = '<div class="hint">找不到答案？到店直接问老板最快 👋</div>'
-            faq_page = faq_page.replace("{{HINT}}", hint)
-            (OUT / f"{s['id']}-faq.html").write_text(faq_page, encoding="utf-8")
-            print(f"生成 stores/{s['id']}-faq.html")
 
 if __name__ == "__main__":
     main()

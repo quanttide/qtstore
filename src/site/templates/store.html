@@ -284,7 +284,6 @@
   // 按钮
   let actionsHTML = '<div class="actions">';
   if (data.phone) actionsHTML += `<a class="btn btn-primary" href="tel:${data.phone}">📞 电话咨询 / 订位</a>`;
-  if (data.faq) actionsHTML += `<a class="btn ${data.phone ? 'btn-secondary' : 'btn-primary'}" href="{{faq_href}}">💬 常见问题</a>`;
   actionsHTML += `<button class="btn btn-secondary" id="copyAddrBtn">📍 复制地址</button>`;
   actionsHTML += '</div>';
 
