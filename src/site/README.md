@@ -1,13 +1,13 @@
 # 站点源码
 
-量潮门店中心的正式站点，分三层：`index.html` 是门店目录（发现门店），`stores/{id}.html` 是门店页（判断要不要去），`about.html` 是平台说明（信息可信度）。
+街遇（JIEYU，量潮旗下品牌）的正式站点，分三层：`index.html` 是门店发现页，`stores/{id}.html` 是门店详情页，`about.html` 是关于街遇与信息规范。
 
 ## 目录
 
 ```
 src/site/
-├── index.html            # 门店目录与发现入口（精选门店）
-├── about.html            # 平台说明：信息怎么收录、怎么更新
+├── index.html            # 街遇首页：发现门店
+├── about.html            # 关于街遇：品牌、价值、信息状态
 ├── 404.html
 ├── stores/                    # 门店页（手写单文件 HTML）
 │   ├── sofa-coffee.html       # SOFA COFFEE 首页：主视觉 / 核心体验 / 值得关注 / 到店

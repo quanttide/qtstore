@@ -3,79 +3,112 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SOFA COFFEE 沙发咖啡 | 滁州</title>
-<meta name="description" content="SOFA COFFEE 沙发咖啡，滁州悦达889文创街区，复古美式空间，日咖夜酒，营业至凌晨 1 点。">
+<title>SOFA COFFEE 沙发咖啡 | 街遇 JIEYU</title>
+<meta name="description" content="SOFA COFFEE 沙发咖啡，滁州悦达889文创街区。复古美式空间，日咖夜酒，营业至凌晨 1 点。">
 <style>
+
   :root{
-    --espresso:#2b1d14;
-    --caramel:#c8873f;
-    --cream:#f4e9d8;
-    --cream-2:#f7efe0;
-    --muted:#8a7a6c;
-    --line:rgba(43,29,20,.12);
+    --paper:#f4f1e9;
+    --ink:#242522;
+    --brick:#a65d42;
+    --sage:#8b927c;
+    --muted:#6f7168;
+    --line:rgba(36,37,34,.15);
   }
   *{margin:0;padding:0;box-sizing:border-box}
   html{scroll-behavior:smooth}
   body{
-    font-family:"PingFang SC","Microsoft YaHei",sans-serif;
-    color:#241812;background:var(--cream-2);line-height:1.72;
+    font-family:"PingFang SC","Helvetica Neue","Microsoft YaHei",sans-serif;
+    background:var(--paper);color:var(--ink);line-height:1.78;
     -webkit-font-smoothing:antialiased;
   }
-  h1,h2,.slogan{font-family:Georgia,"Times New Roman",serif}
-  a{color:inherit}
-  main{max-width:880px;margin:0 auto;padding:0 24px 80px}
+  h1,h2,.serif{font-family:"Songti SC","Noto Serif SC",Georgia,serif;font-weight:600}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:940px;margin:0 auto;padding:0 28px}
+  img,svg{display:block;max-width:100%}
 
-  /* ===== 主视觉 ===== */
-  .hero{padding:52px 0 8px;text-align:center}
-  .art{width:100%;height:auto;display:block;border-radius:20px;box-shadow:0 20px 54px rgba(43,29,20,.16)}
-  .tag{
-    display:inline-block;margin:28px 0 14px;padding:5px 16px;border:1px solid var(--caramel);
-    border-radius:30px;color:var(--caramel);font-size:12px;letter-spacing:3px;
-  }
-  .hero h1{font-size:clamp(32px,5.6vw,52px);letter-spacing:3px;line-height:1.1}
-  .hero .slogan{font-size:clamp(16px,2.4vw,20px);color:var(--caramel);font-style:italic;margin-top:10px}
-  .hero .sub{font-size:clamp(15px,2.2vw,17px);color:#5c4c3e;margin-top:18px;max-width:32em;margin-left:auto;margin-right:auto}
+  /* 顶栏 */
+  .topbar{border-bottom:1px solid var(--line)}
+  .bar{display:flex;align-items:baseline;justify-content:space-between;padding:22px 0}
+  .brand{font-family:"Songti SC","Noto Serif SC",serif;font-size:19px;letter-spacing:4px}
+  .brand span{font-size:10px;letter-spacing:3px;color:var(--muted);margin-left:10px;font-family:inherit}
+  .bar nav{font-size:13px;color:var(--muted);letter-spacing:1px}
+  .bar nav a:hover{color:var(--brick)}
 
-  /* ===== 两个看点 ===== */
-  .feat{
-    margin-top:72px;display:grid;grid-template-columns:1.05fr 1fr;gap:32px;align-items:center;
+  /* 小节标签 */
+  .label{
+    font-size:11px;letter-spacing:3px;color:var(--muted);text-transform:uppercase;
+    padding-bottom:10px;border-bottom:1px solid var(--line);
   }
-  .feat:nth-of-type(even){grid-template-columns:1fr 1.05fr;direction:rtl}
-  .feat:nth-of-type(even) .txt{direction:ltr}
-  @media(max-width:780px){
-    .feat,.feat:nth-of-type(even){grid-template-columns:1fr;gap:20px;direction:ltr}
-  }
-  .feat .pic svg{width:100%;height:auto;display:block;border-radius:16px}
-  .feat h2{font-size:clamp(20px,3vw,26px);letter-spacing:1px}
-  .feat p{margin-top:12px;font-size:15px;color:#5c4c3e}
-  .feat .link{display:inline-block;margin-top:14px;font-size:13.5px;color:var(--caramel);border-bottom:1px solid rgba(200,135,63,.4)}
-  .feat .link:hover{border-color:var(--caramel)}
+  section{margin-top:84px}
+  section:first-of-type{margin-top:0}
 
-  /* ===== 到店 ===== */
-  .visit{margin-top:80px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:32px 30px}
-  .visit h2{font-size:20px;color:var(--caramel);margin-bottom:16px;letter-spacing:1px}
-  .row{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
-  .row:last-of-type{border-bottom:none}
-  .row .lbl{flex:0 0 72px;color:var(--muted);font-size:12px;letter-spacing:1px;padding-top:3px}
-  .row b{color:var(--caramel)}
+  /* 到店信息 */
+  .visit{margin-top:84px}
+  .rows{margin-top:22px}
+  .row{display:flex;gap:20px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}
+  .row:last-child{border-bottom:none}
+  .row .lbl{flex:0 0 80px;color:var(--muted);font-size:12px;letter-spacing:2px;padding-top:4px}
   .go{
-    display:inline-block;margin-top:20px;padding:12px 28px;border-radius:40px;
-    background:var(--espresso);color:#fff;text-decoration:none;font-size:15px;transition:background .2s,transform .2s;
+    display:inline-block;margin-top:22px;padding:12px 26px;
+    background:var(--ink);color:var(--paper);font-size:14px;letter-spacing:1px;
   }
-  .go:hover{background:var(--caramel);transform:translateY(-2px)}
+  .go:hover{background:var(--brick)}
 
-  .more-link{margin-top:24px;text-align:center;font-size:14px}
-  .more-link a{color:var(--caramel);text-decoration:none;border-bottom:1px solid rgba(200,135,63,.4);padding-bottom:2px}
+  /* 页脚 */
+  footer{margin-top:96px;border-top:1px solid var(--line);padding:26px 0 40px;font-size:12.5px;color:var(--muted);letter-spacing:1px}
+  footer a{border-bottom:1px solid var(--line)}
+  footer a:hover{color:var(--brick)}
 
-  footer{margin-top:34px;text-align:center;font-size:12px;color:var(--muted);letter-spacing:1px}
+  @media(max-width:760px){
+    .wrap{padding:0 20px}
+    section{margin-top:60px}
+  }
+
+  /* 首屏 */
+  .hero{padding:64px 0 0}
+  .hero .kind{font-size:12px;letter-spacing:3px;color:var(--sage)}
+  .hero h1{font-size:clamp(32px,6vw,58px);letter-spacing:4px;line-height:1.1;margin-top:14px}
+  .hero .slogan{font-family:"Songti SC","Noto Serif SC",serif;font-size:clamp(16px,2.4vw,21px);color:var(--brick);margin-top:12px}
+  .hero .sub{font-size:16px;color:#4e504a;margin-top:20px;max-width:34em}
+  .hero .shot{margin-top:36px}
+  .hero .shot svg{width:100%;height:auto}
+
+  /* 体验 */
+  .xp{display:grid;grid-template-columns:repeat(2,1fr);gap:10px 40px;margin-top:24px}
+  @media(max-width:700px){.xp{grid-template-columns:1fr}}
+  .xp div{padding:12px 0;border-bottom:1px solid var(--line);font-size:15px;color:#4e504a}
+  .xp div b{color:var(--ink);font-weight:600;margin-right:10px}
+
+  /* 精选 */
+  .picks{display:grid;gap:28px;margin-top:26px}
+  .pick{display:grid;grid-template-columns:1.15fr 1fr;gap:30px;align-items:center}
+  .pick.rev{grid-template-columns:1fr 1.15fr;direction:rtl}
+  .pick.rev .txt{direction:ltr}
+  .pick h3{font-family:"Songti SC","Noto Serif SC",serif;font-size:clamp(19px,2.6vw,24px);letter-spacing:1px}
+  .pick p{margin-top:12px;font-size:15px;color:#4e504a}
+  .pick .link{display:inline-block;margin-top:14px;font-size:13px;color:var(--brick);letter-spacing:1px}
+  @media(max-width:760px){.pick,.pick.rev{grid-template-columns:1fr;gap:18px;direction:ltr}}
+
+  .footnote{margin-top:36px;font-size:14px}
+  .footnote a{color:var(--brick)}
 </style>
 </head>
 <body>
-<main>
+<header class="topbar">
+  <div class="wrap bar">
+    <a class="brand" href="/">街遇<span>JIEYU</span></a>
+    <nav><a href="/">全部门店</a></nav>
+  </div>
+</header>
 
-  <!-- 主视觉 -->
+<main class="wrap">
   <section class="hero">
-    <svg class="art" viewBox="0 0 880 440" role="img" aria-label="复古美式咖啡馆一角：大沙发、吊灯、边桌上一杯热咖啡">
+    <div class="kind">滁州 · 咖啡馆</div>
+    <h1>SOFA COFFEE</h1>
+    <div class="slogan">Slow Down, Stay Awhile.</div>
+    <p class="sub">一家适合坐下来喝咖啡、听音乐、享受夜晚的复古美式咖啡馆。白天窗户照进来，入夜灯亮起来，沙发永远留着一个位置。</p>
+    <div class="shot"><svg class="art" viewBox="0 0 880 440" role="img" aria-label="复古美式咖啡馆一角：大沙发、吊灯、边桌上一杯热咖啡">
       <defs>
         <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stop-color="#4d3624"/><stop offset="1" stop-color="#2b1d14"/>
@@ -134,18 +167,24 @@
       </g>
       <rect y="370" width="880" height="70" fill="#241812"/>
       <ellipse cx="450" cy="398" rx="250" ry="18" fill="#c8873f" fill-opacity=".16"/>
-    </svg>
-
-    <p class="tag">咖啡馆</p>
-    <h1>SOFA COFFEE</h1>
-    <p class="slogan">Slow Down, Stay Awhile.</p>
-    <p class="sub">一家适合坐下来喝咖啡、听音乐、享受夜晚的复古美式咖啡馆。白天窗户照进来，入夜灯亮起来，沙发永远留着一个位置。</p>
+    </svg></div>
   </section>
 
-  <!-- 看点一：咖啡与甜品 -->
-  <section class="feat">
-    <div class="pic">
-      <svg viewBox="0 0 520 380" role="img" aria-label="桌上的一杯冰拿铁与一块柠檬蛋糕">
+  <section>
+    <div class="label">体验 · What You Can Do</div>
+    <div class="xp">
+      <div><b>咖啡</b>精品意式与手冲，招牌冰拿铁加一撮薄荷叶</div>
+      <div><b>甜品</b>手作蛋糕，柠檬蛋糕与提拉米苏最常被点</div>
+      <div><b>音乐</b>入夜后的民谣与老歌现场，偶尔一场本地演出</div>
+      <div><b>日咖夜酒</b>白天咖啡馆，入夜换成微醺的小酒馆</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="label">精选 · Selected</div>
+    <div class="picks">
+      <div class="pick">
+        <div class="pic"><svg viewBox="0 0 520 380" role="img" aria-label="桌上的一杯冰拿铁与一块柠檬蛋糕">
         <defs>
           <linearGradient id="t1" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" stop-color="#f3e4cd"/><stop offset="1" stop-color="#e6d3b6"/>
@@ -166,20 +205,15 @@
         <circle cx="360" cy="248" r="7" fill="#f2d982"/>
         <circle cx="398" cy="256" r="6" fill="#f2d982"/>
         <ellipse cx="385" cy="300" rx="76" ry="12" fill="#c8ae86"/>
-      </svg>
-    </div>
-    <div class="txt">
-      <h2>咖啡与甜品</h2>
-      <p>精品咖啡打底，招牌冰拿铁加一撮薄荷叶，是本地人的固定动作。手作甜品以柠檬蛋糕、提拉米苏最常被点，配一杯刚刚好。</p>
-      <p>人均约 36 元。</p>
-      <a class="link" href="sofa-coffee-detail.html#menu">看完整菜单 →</a>
-    </div>
-  </section>
-
-  <!-- 看点二：音乐与夜晚 -->
-  <section class="feat">
-    <div class="pic">
-      <svg viewBox="0 0 520 380" role="img" aria-label="入夜的咖啡馆：吊灯、麦克风与窗外的夜色">
+      </svg></div>
+        <div class="txt">
+          <h3>一杯冰拿铁，一块柠檬蛋糕</h3>
+          <p>咖啡打底，甜品收尾，是这里最常见的组合。人均约 36 元。</p>
+          <a class="link" href="sofa-coffee-detail.html#menu">看完整菜单 →</a>
+        </div>
+      </div>
+      <div class="pick rev">
+        <div class="pic"><svg viewBox="0 0 520 380" role="img" aria-label="入夜的咖啡馆：吊灯、麦克风与窗外的夜色">
         <defs>
           <linearGradient id="nt" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0" stop-color="#33231a"/><stop offset="1" stop-color="#1c120c"/>
@@ -211,29 +245,31 @@
           <path d="M380 236 q26 20 0 40"/><path d="M418 226 q38 30 0 60"/>
         </g>
         <rect y="300" width="520" height="80" fill="#150e09"/>
-      </svg>
+      </svg></div>
+        <div class="txt">
+          <h3>越夜越热闹</h3>
+          <p>灯火调暗，麦克风立起来。营业到凌晨 1 点，来的人多半不急着走。</p>
+          <a class="link" href="sofa-coffee-detail.html#events">看有哪些活动 →</a>
+        </div>
+      </div>
     </div>
-    <div class="txt">
-      <h2>音乐与夜晚</h2>
-      <p>入夜后灯光调暗，气氛升级成微醺的小酒馆：民谣、老歌、合唱，偶尔一场本地音乐人的现场。</p>
-      <p>营业到凌晨 1 点，越夜越热闹。</p>
-      <a class="link" href="sofa-coffee-detail.html#events">看有哪些活动 →</a>
-    </div>
+    <p class="footnote"><a href="sofa-coffee-detail.html">完整菜单、活动与这家店的来历 →</a></p>
   </section>
 
-  <!-- 到店 -->
   <section class="visit">
-    <h2>怎么去</h2>
-    <div class="row"><span class="lbl">地址</span><div>琅琊区育新东路 158 号，悦达 889 文创街区 9 栋 206-207<br>（原 1912 街区 · 打篮球场地往前二楼）</div></div>
-    <div class="row"><span class="lbl">营业</span><div><b>10:30 – 次日 01:00</b>（日咖夜酒）</div></div>
-    <div class="row"><span class="lbl">电话</span><div>138 5500 5031</div></div>
-    <div class="row"><span class="lbl">公交</span><div>解放小学 / 南大院 / 东大街站，23、5、11、12 路等可达</div></div>
-    <a class="go" href="https://uri.amap.com/search?keyword=SOFA%20COFFEE%20%E6%82%A6%E8%BE%BE889%20%E6%BB%81%E5%B7%9E" target="_blank" rel="noopener">在高德地图里导航 →</a>
+    <div class="label">到店 · Visit</div>
+    <div class="rows">
+      <div class="row"><span class="lbl">地址</span><div>琅琊区育新东路 158 号，悦达 889 文创街区 9 栋 206-207<br>（原 1912 街区 · 打篮球场地往前二楼）</div></div>
+      <div class="row"><span class="lbl">营业</span><div>10:30 – 次日 01:00（日咖夜酒）</div></div>
+      <div class="row"><span class="lbl">电话</span><div>138 5500 5031</div></div>
+      <div class="row"><span class="lbl">公交</span><div>解放小学 / 南大院 / 东大街站，23、5、11、12 路等可达</div></div>
+    </div>
+    <a class="go" href="https://uri.amap.com/search?keyword=SOFA%20COFFEE%20%E6%82%A6%E8%BE%BE889%20%E6%BB%81%E5%B7%9E" target="_blank" rel="noopener">在高德地图里导航</a>
   </section>
-
-  <p class="more-link"><a href="sofa-coffee-detail.html">完整菜单、活动与这家店的来历 →</a></p>
-
-  <footer>SOFA COFFEE 沙发咖啡 · 滁州 · 量潮门店</footer>
 </main>
+
+<footer>
+  <div class="wrap">街遇 JIEYU · 量潮旗下品牌 · <a href="/">更多门店</a></div>
+</footer>
 </body>
 </html>

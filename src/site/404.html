@@ -3,28 +3,29 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>页面不存在 · 量潮门店中心</title>
+<title>页面不存在 · 街遇 JIEYU</title>
 <style>
-  *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
-    background:#f5f7f8; color:#1a1a1a; line-height:1.5;
-    min-height:100vh; display:flex; align-items:center; justify-content:center;
+  :root{--paper:#f4f1e9;--ink:#242522;--brick:#a65d42;--muted:#6f7168;--line:rgba(36,37,34,.15)}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    font-family:"PingFang SC","Helvetica Neue",sans-serif;
+    background:var(--paper);color:var(--ink);line-height:1.7;
+    min-height:100vh;display:flex;align-items:center;justify-content:center;
   }
-  .page { text-align:center; max-width:480px; padding:24px; }
-  .code { font-size:64px; font-weight:700; letter-spacing:-0.03em; }
-  .msg { font-size:15px; color:#555; margin:12px 0 28px; }
-  .btn {
-    display:inline-block; padding:14px 28px; border-radius:12px;
-    background:#1a1a1a; color:#fff; font-size:15px; text-decoration:none;
-  }
+  .page{text-align:center;max-width:420px;padding:24px}
+  .brand{font-family:"Songti SC","Noto Serif SC",serif;font-size:17px;letter-spacing:4px;color:var(--muted)}
+  .code{font-family:"Songti SC","Noto Serif SC",serif;font-size:56px;letter-spacing:2px;margin-top:18px}
+  .msg{font-size:14.5px;color:var(--muted);margin:10px 0 28px}
+  .btn{display:inline-block;padding:12px 26px;background:var(--ink);color:var(--paper);font-size:14px;letter-spacing:1px;text-decoration:none}
+  .btn:hover{background:var(--brick)}
 </style>
 </head>
 <body>
 <div class="page">
+  <div class="brand">街遇 JIEYU</div>
   <div class="code">404</div>
-  <div class="msg">这个页面不存在，也许店还没收录。</div>
-  <a class="btn" href="/">回门店中心首页</a>
+  <div class="msg">这个页面不存在，也许这家店还没收录。</div>
+  <a class="btn" href="/">回街遇首页</a>
 </div>
 </body>
 </html>

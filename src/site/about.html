@@ -3,80 +3,125 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>量潮门店 | 信息怎么收录</title>
+<title>关于街遇 JIEYU</title>
 <style>
+
   :root{
-    --ink:#241812;
-    --paper:#f7f3ea;
-    --paper-2:#efe8d8;
-    --accent:#9c6b4f;
-    --muted:#8a7f70;
-    --line:rgba(43,38,34,.13);
+    --paper:#f4f1e9;
+    --ink:#242522;
+    --brick:#a65d42;
+    --sage:#8b927c;
+    --muted:#6f7168;
+    --line:rgba(36,37,34,.15);
   }
   *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
   body{
-    font-family:"PingFang SC","Microsoft YaHei",sans-serif;
-    color:var(--ink);background:var(--paper);line-height:1.85;padding:0 24px 70px;
+    font-family:"PingFang SC","Helvetica Neue","Microsoft YaHei",sans-serif;
+    background:var(--paper);color:var(--ink);line-height:1.78;
+    -webkit-font-smoothing:antialiased;
   }
-  main{max-width:700px;margin:0 auto}
-  .back{display:inline-block;padding:28px 0 10px;font-size:13px;color:var(--muted)}
-  .back:hover{color:var(--accent)}
-  h1{font-size:clamp(26px,4vw,36px);letter-spacing:1px;line-height:1.25}
-  .lead{margin-top:14px;color:var(--muted);font-size:15px}
-  section{margin-top:44px}
-  h2{font-size:19px;color:var(--accent);letter-spacing:1px;margin-bottom:14px}
-  .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 24px}
-  .card p{font-size:15px;color:#5c4c3e}
-  .card p+p{margin-top:12px}
-  ul{list-style:none;margin-top:6px}
-  li{padding:10px 0;border-bottom:1px dashed var(--line);font-size:15px;color:#5c4c3e}
-  li:last-child{border-bottom:none}
-  footer{margin-top:52px;padding-top:20px;border-top:1px solid var(--line);text-align:center;font-size:12.5px;color:var(--muted)}
+  h1,h2,.serif{font-family:"Songti SC","Noto Serif SC",Georgia,serif;font-weight:600}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:940px;margin:0 auto;padding:0 28px}
+  img,svg{display:block;max-width:100%}
+
+  /* 顶栏 */
+  .topbar{border-bottom:1px solid var(--line)}
+  .bar{display:flex;align-items:baseline;justify-content:space-between;padding:22px 0}
+  .brand{font-family:"Songti SC","Noto Serif SC",serif;font-size:19px;letter-spacing:4px}
+  .brand span{font-size:10px;letter-spacing:3px;color:var(--muted);margin-left:10px;font-family:inherit}
+  .bar nav{font-size:13px;color:var(--muted);letter-spacing:1px}
+  .bar nav a:hover{color:var(--brick)}
+
+  /* 小节标签 */
+  .label{
+    font-size:11px;letter-spacing:3px;color:var(--muted);text-transform:uppercase;
+    padding-bottom:10px;border-bottom:1px solid var(--line);
+  }
+  section{margin-top:84px}
+  section:first-of-type{margin-top:0}
+
+  /* 到店信息 */
+  .visit{margin-top:84px}
+  .rows{margin-top:22px}
+  .row{display:flex;gap:20px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}
+  .row:last-child{border-bottom:none}
+  .row .lbl{flex:0 0 80px;color:var(--muted);font-size:12px;letter-spacing:2px;padding-top:4px}
+  .go{
+    display:inline-block;margin-top:22px;padding:12px 26px;
+    background:var(--ink);color:var(--paper);font-size:14px;letter-spacing:1px;
+  }
+  .go:hover{background:var(--brick)}
+
+  /* 页脚 */
+  footer{margin-top:96px;border-top:1px solid var(--line);padding:26px 0 40px;font-size:12.5px;color:var(--muted);letter-spacing:1px}
+  footer a{border-bottom:1px solid var(--line)}
+  footer a:hover{color:var(--brick)}
+
+  @media(max-width:760px){
+    .wrap{padding:0 20px}
+    section{margin-top:60px}
+  }
+
+  .lede{padding:84px 0 0}
+  .lede h1{font-size:clamp(28px,4.6vw,44px);letter-spacing:2px;line-height:1.3}
+  .lede p{margin-top:18px;font-size:16px;color:#4e504a;max-width:34em}
+  .rows{margin-top:22px}
+  .row{align-items:flex-start}
+  .row .lbl{flex:0 0 96px}
+  .row div:last-child{color:#4e504a}
+  .plain{font-size:15px;color:#4e504a;margin-top:22px}
+  .plain li{list-style:none;padding:10px 0;border-bottom:1px solid var(--line)}
+  .plain li:last-child{border-bottom:none}
+  .plain li b{color:var(--ink);font-weight:600}
 </style>
 </head>
 <body>
-<main>
-  <a class="back" href="/">← 回门店中心</a>
-  <h1>这些信息是怎么来的</h1>
-  <p class="lead">量潮门店收录独立门店，每家一页。下面是我们的收录规矩。</p>
+<header class="topbar">
+  <div class="wrap bar">
+    <a class="brand" href="/">街遇<span>JIEYU</span></a>
+    <nav><a href="/">全部门店</a></nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="lede">
+    <h1>在街角，遇见有趣的地方。</h1>
+    <p>街遇是一个展示和发现城市特色门店与生活空间的平台。它不替门店说很多话，而是帮门店把值得被看见的东西展示出来。</p>
+  </section>
 
   <section>
-    <h2>没核实就不写</h2>
-    <div class="card">
-      <p>拿不准的字段空着，显示「待确认」。不编、不估算、不照着别的平台抄一遍。</p>
-      <p>所以有的门店页字段少——不是我们偷懒，是那件事还没核实。</p>
+    <div class="label">品牌 · Brand</div>
+    <div class="rows">
+      <div class="row"><span class="lbl">是</span><div>展示和发现城市特色门店与生活空间的平台</div></div>
+      <div class="row"><span class="lbl">不是</span><div>团购平台、评价平台、探店内容媒体，也不是门店管理系统的公开首页</div></div>
     </div>
   </section>
 
   <section>
-    <h2>信息来源</h2>
-    <div class="card">
-      <ul>
-        <li>门店本人或店员给出的说法，优先级最高</li>
-        <li>门店公开的营业信息（店招、菜单、门店公告）</li>
-        <li>到店实地看过的空间与出品</li>
-        <li>客人反馈：只用于提醒「到店前先确认什么」，不写进页面做评价</li>
-      </ul>
-    </div>
+    <div class="label">价值 · Values</div>
+    <ul class="plain">
+      <li><b>真实</b>　展示真实存在的门店和体验</li>
+      <li><b>有趣</b>　关注有特色、有个性的空间</li>
+      <li><b>发现</b>　让访客遇见原本不知道的地方</li>
+      <li><b>抵达</b>　让感兴趣的人能够顺利到店</li>
+    </ul>
   </section>
 
   <section>
-    <h2>怎么更新</h2>
-    <div class="card">
-      <p>门店信息改一次，页面改一次，版本记在仓库的变更记录里。营业时间、地址、电话这类硬信息，发现过期就立刻改。</p>
-      <p>门店页面由门店自己过一遍再上线；店主觉得哪句说得不对，可以让我们改掉。</p>
-    </div>
+    <div class="label">信息 · Credibility</div>
+    <ul class="plain">
+      <li><b>已核实</b>　正式展示</li>
+      <li><b>待核实</b>　不写成确定事实，页面显示「待确认」</li>
+      <li><b>暂无信息</b>　空着，不编，不用占位内容冒充事实</li>
+    </ul>
+    <p class="plain">评分、人均消费、营业时间、活动安排、菜单价格，都以门店确认为准。门店改一次，页面改一次，变更记在仓库的变更记录里。</p>
   </section>
-
-  <section>
-    <h2>给门店的是什么</h2>
-    <div class="card">
-      <p>一个能分享出去的独立页面：空间、值得来的理由、到店信息。地址、营业时间、电话放在固定位置，客人看一眼就能找到。</p>
-      <p>不做排名、不做评分、不卖榜单位。</p>
-    </div>
-  </section>
-
-  <footer>量潮门店 · store.quanttide.com</footer>
 </main>
+
+<footer>
+  <div class="wrap">街遇 JIEYU · 量潮旗下品牌 · store.quanttide.com</div>
+</footer>
 </body>
 </html>
