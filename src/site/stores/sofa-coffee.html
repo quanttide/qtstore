@@ -11,7 +11,6 @@
     --caramel:#c8873f;
     --cream:#f4e9d8;
     --cream-2:#f7efe0;
-    --latte:#e7d3b5;
     --muted:#8a7a6c;
     --line:rgba(43,29,20,.12);
   }
@@ -19,59 +18,41 @@
   html{scroll-behavior:smooth}
   body{
     font-family:"PingFang SC","Microsoft YaHei",sans-serif;
-    color:#241812;background:var(--cream-2);line-height:1.7;
+    color:#241812;background:var(--cream-2);line-height:1.72;
     -webkit-font-smoothing:antialiased;
   }
-  h1,h2,h3,.serif{font-family:Georgia,"Times New Roman",serif}
+  h1,h2,.slogan{font-family:Georgia,"Times New Roman",serif}
   a{color:inherit}
   main{max-width:880px;margin:0 auto;padding:0 24px 80px}
 
-  /* ===== 01 主视觉 ===== */
+  /* ===== 主视觉 ===== */
   .hero{padding:52px 0 8px;text-align:center}
   .art{width:100%;height:auto;display:block;border-radius:20px;box-shadow:0 20px 54px rgba(43,29,20,.16)}
-  .eyebrow{
-    display:inline-block;margin:30px 0 16px;padding:5px 16px;border:1px solid var(--caramel);
+  .tag{
+    display:inline-block;margin:28px 0 14px;padding:5px 16px;border:1px solid var(--caramel);
     border-radius:30px;color:var(--caramel);font-size:12px;letter-spacing:3px;
   }
-  .hero h1{font-size:clamp(34px,6vw,56px);line-height:1.08;letter-spacing:1px}
-  .hero h1 em{color:var(--caramel);font-style:italic}
-  .hero h1 .zh{display:block;font-family:"PingFang SC",sans-serif;font-size:clamp(13px,2vw,16px);letter-spacing:6px;color:var(--muted);margin-top:14px;font-weight:400}
-  .hero .sub{font-size:clamp(15px,2.2vw,18px);color:#5c4c3e;margin-top:18px;max-width:30em;margin-left:auto;margin-right:auto}
+  .hero h1{font-size:clamp(32px,5.6vw,52px);letter-spacing:3px;line-height:1.1}
+  .hero .slogan{font-size:clamp(16px,2.4vw,20px);color:var(--caramel);font-style:italic;margin-top:10px}
+  .hero .sub{font-size:clamp(15px,2.2vw,17px);color:#5c4c3e;margin-top:18px;max-width:32em;margin-left:auto;margin-right:auto}
 
-  /* ===== 通用小节头 ===== */
-  .sec{margin-top:78px}
-  .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:24px}
-  .sec-head .no{color:var(--caramel);font-family:Georgia,serif;font-size:14px;letter-spacing:2px}
-  .sec-head h2{font-size:clamp(20px,3vw,26px);letter-spacing:1px}
-
-  /* ===== 02 核心体验 ===== */
-  .do{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-  @media(max-width:720px){.do{grid-template-columns:1fr}}
-  .do-a{
-    background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;
-    text-decoration:none;display:block;transition:transform .22s,box-shadow .22s;
+  /* ===== 两个看点 ===== */
+  .feat{
+    margin-top:72px;display:grid;grid-template-columns:1.05fr 1fr;gap:32px;align-items:center;
   }
-  .do-a:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(43,29,20,.09)}
-  .do-a svg{width:100%;height:auto;border-radius:10px;display:block;margin-bottom:14px}
-  .do-a h3{font-size:17px;margin-bottom:6px}
-  .do-a p{font-size:13.5px;color:var(--muted)}
-
-  /* ===== 03 值得关注 ===== */
-  .spot{
-    background:var(--espresso);color:var(--cream);border-radius:20px;
-    display:grid;grid-template-columns:1fr 1fr;overflow:hidden;
+  .feat:nth-of-type(even){grid-template-columns:1fr 1.05fr;direction:rtl}
+  .feat:nth-of-type(even) .txt{direction:ltr}
+  @media(max-width:780px){
+    .feat,.feat:nth-of-type(even){grid-template-columns:1fr;gap:20px;direction:ltr}
   }
-  @media(max-width:720px){.spot{grid-template-columns:1fr}}
-  .spot .txt{padding:34px 32px}
-  .spot .tag{font-size:11px;letter-spacing:3px;color:var(--caramel)}
-  .spot h3{font-size:24px;margin:10px 0 12px;letter-spacing:1px}
-  .spot p{font-size:14.5px;color:#d8c8b2}
-  .spot .price{margin-top:18px;font-family:Georgia,serif;font-size:20px;color:var(--caramel)}
-  .spot .pic{display:flex;align-items:center;justify-content:center;padding:22px}
-  .spot .pic svg{width:100%;max-width:280px;height:auto}
+  .feat .pic svg{width:100%;height:auto;display:block;border-radius:16px}
+  .feat h2{font-size:clamp(20px,3vw,26px);letter-spacing:1px}
+  .feat p{margin-top:12px;font-size:15px;color:#5c4c3e}
+  .feat .link{display:inline-block;margin-top:14px;font-size:13.5px;color:var(--caramel);border-bottom:1px solid rgba(200,135,63,.4)}
+  .feat .link:hover{border-color:var(--caramel)}
 
-  /* ===== 04 到店 ===== */
-  .visit{margin-top:78px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:32px 30px}
+  /* ===== 到店 ===== */
+  .visit{margin-top:80px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:32px 30px}
   .visit h2{font-size:20px;color:var(--caramel);margin-bottom:16px;letter-spacing:1px}
   .row{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
   .row:last-of-type{border-bottom:none}
@@ -83,10 +64,8 @@
   }
   .go:hover{background:var(--caramel);transform:translateY(-2px)}
 
-  /* ===== 去详情页 ===== */
-  .more-link{margin-top:26px;text-align:center;font-size:14px}
+  .more-link{margin-top:24px;text-align:center;font-size:14px}
   .more-link a{color:var(--caramel);text-decoration:none;border-bottom:1px solid rgba(200,135,63,.4);padding-bottom:2px}
-  .more-link a:hover{border-color:var(--caramel)}
 
   footer{margin-top:34px;text-align:center;font-size:12px;color:var(--muted);letter-spacing:1px}
 </style>
@@ -94,7 +73,7 @@
 <body>
 <main>
 
-  <!-- 01 主视觉 -->
+  <!-- 主视觉 -->
   <section class="hero">
     <svg class="art" viewBox="0 0 880 440" role="img" aria-label="复古美式咖啡馆一角：大沙发、吊灯、边桌上一杯热咖啡">
       <defs>
@@ -114,20 +93,14 @@
       </defs>
       <rect width="880" height="440" fill="url(#wall)"/>
       <rect width="880" height="330" fill="url(#glow)"/>
-
-      <!-- 白天：窗 -->
       <g>
         <rect x="44" y="52" width="150" height="188" rx="4" fill="url(#day)"/>
         <g stroke="#3b2a1e" stroke-width="5">
-          <line x1="119" y1="52" x2="119" y2="240"/>
-          <line x1="44" y1="146" x2="194" y2="146"/>
+          <line x1="119" y1="52" x2="119" y2="240"/><line x1="44" y1="146" x2="194" y2="146"/>
         </g>
         <rect x="44" y="52" width="150" height="188" rx="4" fill="none" stroke="#3b2a1e" stroke-width="7"/>
       </g>
-      <!-- 光斑 -->
       <path d="M194 240 L400 440 L150 440 Z" fill="#f7e6c4" fill-opacity=".07"/>
-
-      <!-- 挂画 -->
       <g>
         <rect x="248" y="70" width="104" height="132" rx="3" fill="#e7d3b5" fill-opacity=".9"/>
         <rect x="257" y="79" width="86" height="114" rx="2" fill="#6f4e37"/>
@@ -136,15 +109,11 @@
         <rect x="709" y="105" width="74" height="98" rx="2" fill="#3d2918"/>
         <path d="M719 182 L746 134 L773 182 Z" fill="#c8873f" fill-opacity=".7"/>
       </g>
-
-      <!-- 吊灯 -->
       <g>
         <line x1="560" y1="0" x2="560" y2="112" stroke="#c8873f" stroke-opacity=".45" stroke-width="2"/>
         <path d="M528 144 Q560 100 592 144 Z" fill="#c8873f"/>
         <circle cx="560" cy="162" r="26" fill="#f5d9a0" fill-opacity=".45"/>
       </g>
-
-      <!-- 沙发 -->
       <g>
         <rect x="286" y="250" width="330" height="96" rx="24" fill="url(#sofa)"/>
         <rect x="306" y="192" width="136" height="80" rx="18" fill="#b1713f"/>
@@ -156,8 +125,6 @@
         <rect x="308" y="346" width="16" height="26" rx="4" fill="#3d2918"/>
         <rect x="580" y="346" width="16" height="26" rx="4" fill="#3d2918"/>
       </g>
-
-      <!-- 边桌 + 咖啡 -->
       <g>
         <ellipse cx="760" cy="330" rx="56" ry="15" fill="#6f4e37"/>
         <rect x="754" y="330" width="12" height="70" fill="#4a3423"/>
@@ -165,92 +132,96 @@
         <ellipse cx="760" cy="274" rx="24" ry="7" fill="#6f4e37"/>
         <path d="M748 256 q6 -13 0 -24 M770 256 q6 -13 0 -24" stroke="#f4e9d8" stroke-opacity=".5" stroke-width="3" fill="none" stroke-linecap="round"/>
       </g>
-
-      <!-- 地面 -->
       <rect y="370" width="880" height="70" fill="#241812"/>
       <ellipse cx="450" cy="398" rx="250" ry="18" fill="#c8873f" fill-opacity=".16"/>
     </svg>
 
-    <p class="eyebrow">滁州 · 悦达889文创街区</p>
-    <h1>Slow Down, <em>Stay Awhile.</em><span class="zh">沙 发 咖 啡</span></h1>
-    <p class="sub">一间藏在老城中心的复古美式咖啡馆。白天窗户照进来，入夜灯亮起来，沙发永远留着一个位置。</p>
+    <p class="tag">咖啡馆</p>
+    <h1>SOFA COFFEE</h1>
+    <p class="slogan">Slow Down, Stay Awhile.</p>
+    <p class="sub">一家适合坐下来喝咖啡、听音乐、享受夜晚的复古美式咖啡馆。白天窗户照进来，入夜灯亮起来，沙发永远留着一个位置。</p>
   </section>
 
-  <!-- 02 核心体验 -->
-  <section class="sec">
-    <div class="sec-head"><span class="no">02</span><h2>来这里可以做什么</h2></div>
-    <div class="do">
-      <a class="do-a" href="sofa-coffee-detail.html#menu">
-        <svg viewBox="0 0 240 150" aria-hidden="true">
-          <rect width="240" height="150" rx="10" fill="#f4e9d8"/>
-          <rect x="86" y="42" width="68" height="70" rx="10" fill="#fff" stroke="#c8873f" stroke-width="3"/>
-          <path d="M86 62 q-26 0 -26 20 q0 20 26 20" fill="none" stroke="#c8873f" stroke-width="3"/>
-          <ellipse cx="120" cy="44" rx="34" ry="10" fill="#6f4e37"/>
-          <path d="M108 26 q8 -16 0 -30 M132 26 q8 -16 0 -30" stroke="#b9ab90" stroke-width="4" fill="none" stroke-linecap="round"/>
-          <rect x="40" y="116" width="160" height="6" rx="3" fill="#e0d2ba"/>
-        </svg>
-        <h3>喝一杯</h3>
-        <p>白天精品咖啡，入夜换一档微醺特调。招牌冰拿铁、手冲单品都在。</p>
-      </a>
-      <a class="do-a" href="sofa-coffee-detail.html#events">
-        <svg viewBox="0 0 240 150" aria-hidden="true">
-          <rect width="240" height="150" rx="10" fill="#f4e9d8"/>
-          <circle cx="92" cy="70" r="34" fill="#2b1d14"/>
-          <circle cx="92" cy="70" r="12" fill="#c8873f"/>
-          <rect x="126" y="46" width="16" height="60" rx="8" fill="#6f4e37"/>
-          <circle cx="134" cy="108" r="14" fill="#6f4e37"/>
-          <g stroke="#c8873f" stroke-width="4" fill="none" stroke-linecap="round">
-            <path d="M176 46 q14 18 0 36"/>
-            <path d="M192 36 q22 28 0 56"/>
-          </g>
-        </svg>
-        <h3>听音乐</h3>
-        <p>入夜后是有温度的现场：民谣、老歌、合唱，不需要完美的演出。</p>
-      </a>
-      <a class="do-a" href="sofa-coffee-detail.html#about">
-        <svg viewBox="0 0 240 150" aria-hidden="true">
-          <rect width="240" height="150" rx="10" fill="#f4e9d8"/>
-          <rect x="46" y="76" width="148" height="42" rx="12" fill="#a2643a"/>
-          <rect x="60" y="46" width="60" height="34" rx="8" fill="#b1713f"/>
-          <rect x="120" y="46" width="60" height="34" rx="8" fill="#b1713f"/>
-          <rect x="34" y="62" width="26" height="56" rx="10" fill="#8d5730"/>
-          <rect x="180" y="62" width="26" height="56" rx="10" fill="#8d5730"/>
-          <rect x="120" y="118" width="8" height="14" rx="2" fill="#3d2918"/>
-          <rect x="72" y="118" width="8" height="14" rx="2" fill="#3d2918"/>
-        </svg>
-        <h3>坐一会儿</h3>
-        <p>慵懒的沙发、随性的音乐，营业到凌晨 1 点，越夜越热闹。</p>
-      </a>
+  <!-- 看点一：咖啡与甜品 -->
+  <section class="feat">
+    <div class="pic">
+      <svg viewBox="0 0 520 380" role="img" aria-label="桌上的一杯冰拿铁与一块柠檬蛋糕">
+        <defs>
+          <linearGradient id="t1" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#f3e4cd"/><stop offset="1" stop-color="#e6d3b6"/>
+          </linearGradient>
+        </defs>
+        <rect width="520" height="380" rx="16" fill="url(#t1)"/>
+        <rect y="268" width="520" height="112" fill="#d8c3a3"/>
+        <!-- 冰拿铁 -->
+        <path d="M118 92 h118 l-14 152 q-3 18 -20 18 h-50 q-17 0 -20 -18 Z" fill="#fbf3e6"/>
+        <path d="M124 148 h106 l-12 96 q-3 18 -20 18 h-42 q-17 0 -20 -18 Z" fill="#6f4e37"/>
+        <rect x="108" y="80" width="138" height="16" rx="8" fill="#e7d3b5"/>
+        <path d="M214 134 l14 -26 l16 10 l-14 24 Z" fill="#6b7f5e"/>
+        <path d="M230 112 l12 -14 l12 10 l-10 14 Z" fill="#8aa377"/>
+        <!-- 柠檬蛋糕 -->
+        <path d="M320 226 h130 v58 q0 12 -12 12 h-106 q-12 0 -12 -12 Z" fill="#f6e3b6"/>
+        <path d="M320 226 h130 v16 h-130 Z" fill="#fbf1d8"/>
+        <path d="M448 202 q16 -8 22 6 q-16 10 -22 -6 Z" fill="#e8ce7a"/>
+        <circle cx="360" cy="248" r="7" fill="#f2d982"/>
+        <circle cx="398" cy="256" r="6" fill="#f2d982"/>
+        <ellipse cx="385" cy="300" rx="76" ry="12" fill="#c8ae86"/>
+      </svg>
+    </div>
+    <div class="txt">
+      <h2>咖啡与甜品</h2>
+      <p>精品咖啡打底，招牌冰拿铁加一撮薄荷叶，是本地人的固定动作。手作甜品以柠檬蛋糕、提拉米苏最常被点，配一杯刚刚好。</p>
+      <p>人均约 36 元。</p>
+      <a class="link" href="sofa-coffee-detail.html#menu">看完整菜单 →</a>
     </div>
   </section>
 
-  <!-- 03 值得关注 -->
-  <section class="sec">
-    <div class="sec-head"><span class="no">03</span><h2>来了一定要试</h2></div>
-    <div class="spot">
-      <div class="txt">
-        <div class="tag">SIGNATURE</div>
-        <h3>招牌冰拿铁</h3>
-        <p>冰拿铁加薄荷叶，一入口便是惊喜。配一块柠檬蛋糕，就是一个完整的下午。</p>
-        <div class="price">¥28</div>
-      </div>
-      <div class="pic">
-        <svg viewBox="0 0 280 280" aria-hidden="true">
-          <circle cx="140" cy="140" r="120" fill="#3a2819"/>
-          <path d="M96 96 h88 l-10 118 q-2 14 -16 14 h-36 q-14 0 -16 -14 Z" fill="#f4e9d8" fill-opacity=".92"/>
-          <path d="M100 132 h80 l-8 82 q-2 14 -16 14 h-32 q-14 0 -16 -14 Z" fill="#6f4e37"/>
-          <rect x="88" y="86" width="104" height="14" rx="7" fill="#e7d3b5"/>
-          <path d="M168 118 l12 -22 l14 8 l-12 20 Z" fill="#6b7f5e"/>
-          <path d="M182 100 l10 -12 l10 8 l-8 12 Z" fill="#8aa377"/>
-          <g stroke="#f4e9d8" stroke-opacity=".55" stroke-width="4" fill="none" stroke-linecap="round">
-            <path d="M120 60 q10 -18 0 -34"/><path d="M162 60 q10 -18 0 -34"/>
-          </g>
-        </svg>
-      </div>
+  <!-- 看点二：音乐与夜晚 -->
+  <section class="feat">
+    <div class="pic">
+      <svg viewBox="0 0 520 380" role="img" aria-label="入夜的咖啡馆：吊灯、麦克风与窗外的夜色">
+        <defs>
+          <linearGradient id="nt" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#33231a"/><stop offset="1" stop-color="#1c120c"/>
+          </linearGradient>
+          <radialGradient id="lamp" cx="26%" cy="22%" r="52%">
+            <stop offset="0" stop-color="#f0c179" stop-opacity=".55"/>
+            <stop offset="1" stop-color="#f0c179" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <rect width="520" height="380" rx="16" fill="url(#nt)"/>
+        <rect width="520" height="380" rx="16" fill="url(#lamp)"/>
+        <line x1="150" y1="0" x2="150" y2="72" stroke="#c8873f" stroke-opacity=".5" stroke-width="2"/>
+        <path d="M124 100 Q150 62 176 100 Z" fill="#c8873f"/>
+        <circle cx="150" cy="116" r="24" fill="#f5d9a0" fill-opacity=".45"/>
+        <rect x="60" y="216" width="150" height="16" rx="6" fill="#6f4e37"/>
+        <rect x="60" y="232" width="18" height="70" fill="#4a3423"/>
+        <rect x="192" y="232" width="18" height="70" fill="#4a3423"/>
+        <!-- 麦克风 -->
+        <rect x="300" y="130" width="34" height="60" rx="17" fill="#c8873f"/>
+        <path d="M292 176 q25 34 50 0" stroke="#8d5730" stroke-width="8" fill="none"/>
+        <rect x="313" y="200" width="8" height="96" fill="#8d5730"/>
+        <ellipse cx="317" cy="300" rx="44" ry="12" fill="#4a3423"/>
+        <!-- 音符 -->
+        <g fill="#c8873f" fill-opacity=".85">
+          <circle cx="404" cy="128" r="10"/><rect x="412" y="86" width="6" height="44"/>
+          <circle cx="452" cy="166" r="8"/><rect x="458" y="132" width="5" height="36"/>
+        </g>
+        <g stroke="#e7d3b5" stroke-opacity=".25" stroke-width="4" fill="none" stroke-linecap="round">
+          <path d="M380 236 q26 20 0 40"/><path d="M418 226 q38 30 0 60"/>
+        </g>
+        <rect y="300" width="520" height="80" fill="#150e09"/>
+      </svg>
+    </div>
+    <div class="txt">
+      <h2>音乐与夜晚</h2>
+      <p>入夜后灯光调暗，气氛升级成微醺的小酒馆：民谣、老歌、合唱，偶尔一场本地音乐人的现场。</p>
+      <p>营业到凌晨 1 点，越夜越热闹。</p>
+      <a class="link" href="sofa-coffee-detail.html#events">看有哪些活动 →</a>
     </div>
   </section>
 
-  <!-- 04 到店 -->
+  <!-- 到店 -->
   <section class="visit">
     <h2>怎么去</h2>
     <div class="row"><span class="lbl">地址</span><div>琅琊区育新东路 158 号，悦达 889 文创街区 9 栋 206-207<br>（原 1912 街区 · 打篮球场地往前二楼）</div></div>
@@ -262,7 +233,7 @@
 
   <p class="more-link"><a href="sofa-coffee-detail.html">完整菜单、活动与这家店的来历 →</a></p>
 
-  <footer>SOFA COFFEE 沙发咖啡 · 滁州 · 量潮门店中心</footer>
+  <footer>SOFA COFFEE 沙发咖啡 · 滁州 · 量潮门店</footer>
 </main>
 </body>
 </html>
