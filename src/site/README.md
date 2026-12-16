@@ -1,12 +1,12 @@
 # 站点源码
 
-量潮门店中心的正式站点，两层：门店列表 `index.html`（滁州老城示意地图），门店主页 `stores/{id}.html` 由 `build.py` 从数据生成。
+量潮门店中心的正式站点，两层：门店列表 `index.html`（按片区列出门店卡片），门店主页 `stores/{id}.html` 由 `build.py` 从数据生成。
 
 ## 目录
 
 ```
 src/site/
-├── index.html        # 门店列表（滁州老城示意地图，运行时读 data/stores.json）
+├── index.html        # 门店列表（按片区列门店卡片，运行时读 data/stores.json）
 ├── data/
 │   ├── stores.json   # 门店数据（唯一事实源）
 │   └── schema.md     # 字段定义与业务约定

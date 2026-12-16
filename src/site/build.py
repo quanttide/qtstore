@@ -13,7 +13,7 @@ ROOT = Path(__file__).parent
 DATA = ROOT / "data" / "stores.json"
 OUT = ROOT / "stores"
 
-REQUIRED_FIELDS = ["id", "name", "city", "category", "zone", "x", "y", "address"]
+REQUIRED_FIELDS = ["id", "name", "city", "category", "zone", "address"]
 
 def main():
     stores = json.loads(DATA.read_text(encoding="utf-8"))

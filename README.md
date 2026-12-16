@@ -4,13 +4,13 @@
 
 ## 概述
 
-对外呈现门店中心：顾客从这里进入，查看城市门店点位与单店信息卡。线上地址 [store.quanttide.com](https://store.quanttide.com)。
+对外呈现门店中心：顾客从这里进入，按片区浏览门店列表、查看单店主页。线上地址 [store.quanttide.com](https://store.quanttide.com)。
 
 ## 目录结构
 
 ```
 qtstore/
-├── src/site/              # 站点源码（首页、地图、门店数据与生成脚本，见其 README）
+├── src/site/              # 站点源码（门店列表、门店数据与生成脚本，见其 README）
 ├── manifests/terraform/   # 部署基础设施（OSS 桶 + CDN，见其 README）
 ├── scripts/               # CDN 证书绑定等运维脚本
 └── .github/workflows/     # 部署流水线（site/* tag 触发，构建后发 OSS + CDN）

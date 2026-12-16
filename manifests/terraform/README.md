@@ -6,7 +6,7 @@
 
 | 维度 | 选型 | 说明 |
 |------|------|------|
-| 站点形态 | 纯静态（`src/site`，`build.py` 生成门店页） | 承载 store.quanttide.com：首页 + 滁州地图 + 门店页 |
+| 站点形态 | 纯静态（`src/site`，`build.py` 生成门店页） | 承载 store.quanttide.com：门店列表 + 门店主页 |
 | 发布分发 | 阿里云 OSS 桶 `qtstore-site` | 静态网站托管（index.html 默认页），桶私有 |
 | CDN | 阿里云 CDN `store.quanttide.com`（回源 qtstore-site，私有回源鉴权） | 泛域名证书 `*.quanttide.com`（acme.sh 签发，续期后重跑 `scripts/configure-store-cdn.sh`） |
 | 服务端 | **不适用** | 首页与门店页均为纯客户端 |
