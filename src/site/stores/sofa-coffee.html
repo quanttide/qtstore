@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SOFA COFFEE · 沙发咖啡 | 滁州复古美式咖啡馆</title>
+<meta name="description" content="SOFA COFFEE 沙发咖啡，位于滁州悦达889文创街区，复古美式风格，日咖夜酒，营业至凌晨1点。咖啡·甜品·音乐现场。">
+<style>
+    :root{
+        --espresso:#2b1d14;
+        --caramel:#c8873f;
+        --cream:#f4e9d8;
+        --cream2:#f7efe0;
+        --mocha:#6f4e37;
+        --latte:#e7d3b5;
+        --ink:#241812;
+        --muted:#8a7a6c;
+        --line:rgba(43,29,20,.12);
+        --shadow:0 18px 50px rgba(43,29,20,.14);
+    }
+    *{margin:0;padding:0;box-sizing:border-box;}
+    html{scroll-behavior:smooth;}
+    body{
+        font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif;
+        color:var(--ink);
+        background:var(--cream2);
+        line-height:1.7;
+        -webkit-font-smoothing:antialiased;
+    }
+    h1,h2,h3,.serif{font-family:"Georgia","Times New Roman",serif;}
+    a{color:inherit;text-decoration:none;}
+    img{max-width:100%;display:block;}
+
+    /* ===== NAV ===== */
+    header{
+        position:fixed;top:0;left:0;right:0;z-index:100;
+        background:rgba(244,233,216,.0);
+        transition:background .3s,box-shadow .3s;
+    }
+    header.scrolled{
+        background:rgba(244,233,216,.95);
+        backdrop-filter:blur(8px);
+        box-shadow:0 4px 20px rgba(43,29,20,.08);
+    }
+    .nav{
+        max-width:1160px;margin:0 auto;padding:18px 28px;
+        display:flex;align-items:center;justify-content:space-between;
+    }
+    .logo{display:flex;align-items:center;gap:10px;}
+    .logo .mark{
+        width:42px;height:42px;border-radius:50%;
+        background:var(--espresso);color:var(--caramel);
+        display:flex;align-items:center;justify-content:center;
+        font-family:Georgia,serif;font-weight:bold;font-size:20px;
+        border:2px solid var(--caramel);
+    }
+    .logo .name{font-family:Georgia,serif;font-size:20px;letter-spacing:2px;font-weight:bold;}
+    .logo .name small{display:block;font-size:10px;letter-spacing:3px;color:var(--muted);font-family:"PingFang SC",sans-serif;}
+    .nav-links{display:flex;gap:30px;align-items:center;font-size:15px;}
+    .nav-links a{position:relative;transition:color .2s;}
+    .nav-links a:hover{color:var(--caramel);}
+    .nav-links a::after{content:"";position:absolute;left:0;bottom:-4px;width:0;height:2px;background:var(--caramel);transition:width .25s;}
+    .nav-links a:hover::after{width:100%;}
+    .btn{
+        background:var(--espresso);color:var(--cream);
+        padding:9px 20px;border-radius:40px;font-size:14px;
+        transition:transform .2s,background .2s;
+    }
+    .btn:hover{background:var(--caramel);transform:translateY(-2px);}
+    .menu-toggle{display:none;font-size:26px;background:none;border:none;color:var(--espresso);cursor:pointer;}
+
+    /* ===== HERO ===== */
+    .hero{
+        min-height:100vh;
+        background:
+          linear-gradient(rgba(43,29,20,.55),rgba(43,29,20,.65)),
+          radial-gradient(circle at 20% 30%,#5a3d28 0%,transparent 40%),
+          radial-gradient(circle at 80% 70%,#3d2918 0%,transparent 45%),
+          #2b1d14;
+        color:var(--cream);
+        display:flex;align-items:center;justify-content:center;
+        text-align:center;position:relative;overflow:hidden;
+        padding:100px 20px 60px;
+    }
+    .hero::before{
+        content:"";position:absolute;inset:0;
+        background-image:
+          repeating-linear-gradient(45deg,rgba(200,135,63,.04) 0 2px,transparent 2px 8px);
+        pointer-events:none;
+    }
+    .hero-inner{max-width:760px;position:relative;z-index:2;}
+    .badge{
+        display:inline-block;border:1px solid var(--caramel);
+        color:var(--caramel);padding:5px 16px;border-radius:30px;
+        font-size:12px;letter-spacing:3px;margin-bottom:26px;
+    }
+    .hero h1{font-size:clamp(42px,7vw,82px);line-height:1.05;letter-spacing:2px;margin-bottom:8px;}
+    .hero h1 .em{color:var(--caramel);font-style:italic;}
+    .hero .zh{font-size:clamp(16px,2.5vw,22px);letter-spacing:8px;color:var(--latte);margin-bottom:22px;}
+    .hero p.lead{font-size:17px;color:#e8dcc8;max-width:520px;margin:0 auto 34px;}
+    .hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+    .btn-primary{background:var(--caramel);color:#fff;padding:13px 30px;border-radius:40px;font-size:15px;transition:transform .2s,background .2s;display:inline-block;}
+    .btn-primary:hover{background:#d89a4e;transform:translateY(-2px);}
+    .btn-ghost{border:1px solid rgba(231,211,181,.5);color:var(--latte);padding:13px 30px;border-radius:40px;font-size:15px;transition:border .2s,color .2s;display:inline-block;}
+    .btn-ghost:hover{border-color:var(--caramel);color:var(--caramel);}
+    .hero-meta{
+        position:absolute;bottom:30px;left:0;right:0;
+        display:flex;justify-content:center;gap:30px;flex-wrap:wrap;
+        font-size:12px;letter-spacing:2px;color:#c9b393;z-index:2;
+    }
+    .hero-meta span b{color:var(--caramel);font-family:Georgia,serif;}
+
+    /* ===== MARQUEE ===== */
+    .marquee{
+        background:var(--caramel);color:#fff;overflow:hidden;
+        padding:12px 0;white-space:nowrap;
+    }
+    .marquee track,.marquee-inner{display:inline-block;animation:scroll 22s linear infinite;font-size:13px;letter-spacing:3px;}
+    .marquee-inner span{margin:0 26px;}
+    @keyframes scroll{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+    /* ===== SECTION COMMON ===== */
+    section{padding:90px 20px;}
+    .wrap{max-width:1160px;margin:0 auto;}
+    .sec-head{text-align:center;margin-bottom:54px;}
+    .sec-head .tag{color:var(--caramel);font-size:12px;letter-spacing:4px;text-transform:uppercase;}
+    .sec-head h2{font-size:clamp(30px,4.5vw,46px);margin-top:8px;letter-spacing:1px;}
+    .sec-head p{color:var(--muted);max-width:520px;margin:14px auto 0;font-size:15px;}
+
+    /* ===== ABOUT ===== */
+    .about{background:var(--cream);}
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:54px;align-items:center;}
+    .about-visual{position:relative;}
+    .about-frame{
+        aspect-ratio:4/5;border-radius:14px;
+        background:
+          linear-gradient(135deg,var(--mocha),var(--espresso));
+        display:flex;align-items:center;justify-content:center;
+        box-shadow:var(--shadow);position:relative;overflow:hidden;
+    }
+    .about-frame .big{
+        font-family:Georgia,serif;font-size:120px;color:rgba(231,211,181,.15);
+        font-style:italic;
+    }
+    .about-frame .stamp{
+        position:absolute;bottom:20px;right:20px;
+        background:var(--caramel);color:#fff;font-size:11px;letter-spacing:2px;
+        padding:6px 12px;border-radius:20px;
+    }
+    .about-text .serif{font-size:30px;line-height:1.3;margin-bottom:8px;}
+    .about-text .en{color:var(--caramel);font-style:italic;font-size:16px;margin-bottom:20px;}
+    .about-text p{color:#5c4c3e;margin-bottom:16px;font-size:15.5px;}
+    .feat-list{list-style:none;margin-top:22px;}
+    .feat-list li{padding:12px 0;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:flex-start;font-size:15px;}
+    .feat-list li .ic{color:var(--caramel);font-size:20px;flex-shrink:0;}
+    .feat-list li b{color:var(--espresso);}
+
+    /* ===== HIGHLIGHTS ===== */
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;}
+    .card{
+        background:#fff;border-radius:14px;overflow:hidden;
+        box-shadow:0 8px 30px rgba(43,29,20,.07);
+        transition:transform .28s,box-shadow .28s;
+    }
+    .card:hover{transform:translateY(-8px);box-shadow:var(--shadow);}
+    .card .thumb{
+        aspect-ratio:4/3;
+        display:flex;align-items:center;justify-content:center;font-size:60px;
+    }
+    .card:nth-child(1) .thumb{background:linear-gradient(135deg,#e9d3b0,#c8873f);}
+    .card:nth-child(2) .thumb{background:linear-gradient(135deg,#6f4e37,#2b1d14);}
+    .card:nth-child(3) .thumb{background:linear-gradient(135deg,#d9a066,#8a5a2b);}
+    .card .body{padding:24px;}
+    .card .body h3{font-size:21px;margin-bottom:8px;}
+    .card .body p{color:var(--muted);font-size:14.5px;}
+
+    /* ===== MENU ===== */
+    .menu{background:var(--espresso);color:var(--cream);}
+    .menu .sec-head h2{color:var(--cream);}
+    .menu .sec-head p{color:#c9b393;}
+    .menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 50px;max-width:820px;margin:0 auto;}
+    .menu-item{display:flex;justify-content:space-between;align-items:baseline;padding:14px 0;border-bottom:1px dashed rgba(231,211,181,.2);}
+    .menu-item .nm{font-size:16px;}
+    .menu-item .nm small{display:block;color:#a68a6a;font-size:12px;font-family:"PingFang SC",sans-serif;margin-top:3px;}
+    .menu-item .pr{color:var(--caramel);font-family:Georgia,serif;font-size:18px;white-space:nowrap;}
+    .menu-note{text-align:center;margin-top:34px;color:#a68a6a;font-size:13px;letter-spacing:1px;}
+
+    /* ===== EVENT / vibe ===== */
+    .vibe{background:var(--latte);}
+    .vibe-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:50px;align-items:center;}
+    .vibe-box{
+        background:var(--espresso);color:var(--cream);border-radius:14px;
+        padding:40px;box-shadow:var(--shadow);
+    }
+    .vibe-box .serif{font-size:30px;color:var(--caramel);font-style:italic;margin-bottom:14px;}
+    .vibe-box p{color:#e8dcc8;font-size:15px;margin-bottom:14px;}
+    .vibe-list{list-style:none;}
+    .vibe-list li{padding:14px 0;border-bottom:1px solid rgba(231,211,181,.14);font-size:15px;display:flex;gap:12px;}
+    .vibe-list li .t{color:var(--caramel);font-family:Georgia,serif;font-size:20px;flex-shrink:0;width:30px;}
+    .gallery{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+    .gallery .g{
+        aspect-ratio:1;border-radius:10px;
+        display:flex;align-items:center;justify-content:center;font-size:44px;
+        transition:transform .25s;
+    }
+    .gallery .g:hover{transform:scale(1.03);}
+    .gallery .g:nth-child(1){background:linear-gradient(135deg,#c8873f,#6f4e37);}
+    .gallery .g:nth-child(2){background:linear-gradient(135deg,#3d2918,#2b1d14);}
+    .gallery .g:nth-child(3){background:linear-gradient(135deg,#e7d3b5,#c8873f);}
+    .gallery .g:nth-child(4){background:linear-gradient(135deg,#6f4e37,#241812);}
+
+    /* ===== VISIT / INFO ===== */
+    .visit{background:var(--cream);}
+    .info-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;}
+    .info-card{background:#fff;border-radius:14px;padding:34px;box-shadow:0 8px 30px rgba(43,29,20,.06);}
+    .info-card h3{font-size:22px;margin-bottom:20px;display:flex;align-items:center;gap:10px;}
+    .info-card h3 .dot{width:10px;height:10px;border-radius:50%;background:var(--caramel);}
+    .info-row{display:flex;gap:14px;padding:13px 0;border-bottom:1px solid var(--line);font-size:15px;}
+    .info-row:last-child{border-bottom:none;}
+    .info-row .ic{color:var(--caramel);font-size:20px;flex-shrink:0;width:24px;text-align:center;}
+    .info-row .lbl{color:var(--muted);font-size:12px;letter-spacing:1px;}
+    .map-box{
+        border-radius:12px;overflow:hidden;height:220px;
+        background:linear-gradient(135deg,var(--latte),var(--mocha));
+        display:flex;align-items:center;justify-content:center;color:#fff;
+        font-family:Georgia,serif;font-size:22px;letter-spacing:2px;margin-top:8px;
+        position:relative;
+    }
+    .map-box small{position:absolute;bottom:14px;font-size:11px;font-family:"PingFang SC",sans-serif;letter-spacing:2px;opacity:.85;}
+    .hours-hl{color:var(--caramel);font-weight:bold;}
+
+    /* ===== CTA ===== */
+    .cta{
+        background:linear-gradient(rgba(43,29,20,.9),rgba(43,29,20,.95)),radial-gradient(circle at 50% 50%,#5a3d28,transparent);
+        color:var(--cream);text-align:center;padding:80px 20px;
+    }
+    .cta h2{font-size:clamp(28px,4vw,42px);margin-bottom:14px;}
+    .cta p{color:#c9b393;max-width:480px;margin:0 auto 28px;font-size:15px;}
+    .social{display:flex;gap:14px;justify-content:center;margin-top:26px;flex-wrap:wrap;}
+    .social a{
+        width:44px;height:44px;border-radius:50%;border:1px solid rgba(231,211,181,.3);
+        display:flex;align-items:center;justify-content:center;font-size:18px;
+        transition:background .2s,border-color .2s;
+    }
+    .social a:hover{background:var(--caramel);border-color:var(--caramel);}
+
+    /* ===== FOOTER ===== */
+    footer{background:var(--ink);color:#a68a6a;padding:50px 20px 26px;font-size:13px;}
+    .foot-grid{max-width:1160px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px;padding-bottom:30px;border-bottom:1px solid rgba(231,211,181,.12);}
+    .foot-logo{font-family:Georgia,serif;font-size:22px;color:var(--cream);letter-spacing:2px;margin-bottom:12px;}
+    .foot-grid h4{color:var(--caramel);font-size:13px;letter-spacing:2px;margin-bottom:14px;text-transform:uppercase;}
+    .foot-grid a,.foot-grid p{display:block;padding:4px 0;color:#a68a6a;transition:color .2s;}
+    .foot-grid a:hover{color:var(--caramel);}
+    .copy{max-width:1160px;margin:20px auto 0;text-align:center;font-size:12px;color:#7a6555;letter-spacing:1px;}
+
+    /* ===== RESPONSIVE ===== */
+    @media(max-width:900px){
+        .about-grid,.vibe-grid,.info-grid{grid-template-columns:1fr;gap:34px;}
+        .cards{grid-template-columns:1fr;}
+        .menu-grid{grid-template-columns:1fr;}
+        .nav-links{display:none;}
+        .menu-toggle{display:block;}
+        .foot-grid{grid-template-columns:1fr;text-align:center;}
+    }
+</style>
+</head>
+<body>
+
+<!-- ===== NAV ===== -->
+<header id="hdr">
+    <div class="nav">
+        <div class="logo">
+            <div class="mark">S</div>
+            <div class="name">SOFA COFFEE<small>沙发咖啡 · 滁州</small></div>
+        </div>
+        <nav class="nav-links">
+            <a href="#about">关于我们</a>
+            <a href="#highlights">特色空间</a>
+            <a href="#menu">咖啡菜单</a>
+            <a href="#vibe">音乐现场</a>
+            <a href="#visit">到店指南</a>
+            <a href="#visit" class="btn">立即打卡</a>
+        </nav>
+        <button class="menu-toggle" onclick="document.querySelector('.nav-links').style.display=(document.querySelector('.nav-links').style.display==='flex'?'none':'flex')">☰</button>
+    </div>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+    <div class="hero-inner">
+        <span class="badge">EST. 滁州 · 悦达889文创街区</span>
+        <h1>Slow Down,<br><span class="em">Stay Awhile.</span></h1>
+        <div class="zh">沙 发 咖 啡</div>
+        <p class="lead">一间藏在老城中心的复古美式咖啡馆。白天是咖啡香，入夜是微醺的现场音乐。靠进沙发，把时间调成自己喜欢的节奏。</p>
+        <div class="hero-btns">
+            <a href="#menu" class="btn-primary">☕ 看看菜单</a>
+            <a href="#visit" class="btn-ghost">📍 到店指南</a>
+        </div>
+    </div>
+    <div class="hero-meta">
+        <span>🕙 营业 <b>10:30 – 01:00</b></span>
+        <span>📍 滁州·悦达889</span>
+        <span>⭐ 评分 <b>4.3</b></span>
+        <span>💰 人均 <b>¥36</b></span>
+    </div>
+</section>
+
+<!-- ===== MARQUEE ===== -->
+<div class="marquee">
+    <div class="marquee-inner">
+        <span>✦ 复古美式空间</span><span>✦ 日咖夜酒</span><span>✦ 精品咖啡</span>
+        <span>✦ 手作甜品</span><span>✦ 民谣音乐现场</span><span>✦ 出片打卡圣地</span>
+        <span>✦ 复古美式空间</span><span>✦ 日咖夜酒</span><span>✦ 精品咖啡</span>
+        <span>✦ 手作甜品</span><span>✦ 民谣音乐现场</span><span>✦ 出片打卡圣地</span>
+    </div>
+</div>
+
+<!-- ===== ABOUT ===== -->
+<section class="about" id="about">
+    <div class="wrap">
+        <div class="sec-head">
+            <div class="tag">About Us</div>
+            <h2>关于 SOFA COFFEE</h2>
+            <p>不止是一间咖啡馆，更是滁州年轻人的城市客厅</p>
+        </div>
+        <div class="about-grid">
+            <div class="about-visual">
+                <div class="about-frame">
+                    <span class="big">So</span>
+                    <span class="stamp">SINCE 滁州</span>
+                </div>
+            </div>
+            <div class="about-text">
+                <div class="serif">一间大沙发的<br>城市慢空间</div>
+                <div class="en">— A bigger sofa, a slower city.</div>
+                <p>SOFA COFFEE（沙发咖啡）坐落于滁州老城中心的悦达889文创街区——由原地委大院改造而成，被南湖与内城河环抱。它被本地人称为"滁州最大的独立精品咖啡馆"。</p>
+                <p>我们想做的，不止是一杯好咖啡。复古美式的装潢、慵懒柔软的沙发、随性的音乐，让每一个走进来的人都能卸下疲惫，把节奏调慢。</p>
+                <ul class="feat-list">
+                    <li><span class="ic">🛋️</span><div><b>慵懒沙发</b>　靠进沙发，烦恼全无，这是我们的核心体验</div></li>
+                    <li><span class="ic">📸</span><div><b>出片空间</b>　复古美式装修，随手一拍都是质感大片</div></li>
+                    <li><span class="ic">🌙</span><div><b>日咖夜酒</b>　白天咖啡馆，入夜氛围升级为微醺小酒馆</div></li>
+                    <li><span class="ic">🎸</span><div><b>文化据点</b>　常态化民谣 / 音乐现场，城市夜生活的温度所在</div></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== HIGHLIGHTS ===== -->
+<section id="highlights">
+    <div class="wrap">
+        <div class="sec-head">
+            <div class="tag">Highlights</div>
+            <h2>三种方式，爱上这里</h2>
+            <p>咖啡、甜品与空间，构成了 SOFA 的复古三重奏</p>
+        </div>
+        <div class="cards">
+            <div class="card">
+                <div class="thumb">☕</div>
+                <div class="body">
+                    <h3>精品咖啡</h3>
+                    <p>招牌冰拿铁风味独特，一入口便是惊喜。从经典意式到创意特调，每一杯都用心出品。</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="thumb">🍰</div>
+                <div class="body">
+                    <h3>手作甜品</h3>
+                    <p>柠檬蛋糕等手作甜品口碑出众，搭配咖啡刚刚好，是下午茶与拍照的完美搭档。</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="thumb">🛋️</div>
+                <div class="body">
+                    <h3>复古空间</h3>
+                    <p>复古美式装潢、泰迪熊与特色吊顶，氛围感拉满。早已是滁州人公认的出片打卡地。</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== MENU ===== -->
+<section class="menu" id="menu">
+    <div class="wrap">
+        <div class="sec-head">
+            <div class="tag">Our Menu</div>
+            <h2>咖啡 · 招牌推荐</h2>
+            <p>精选几款人气出品，更多惊喜到店解锁</p>
+        </div>
+        <div class="menu-grid">
+            <div class="menu-item"><div class="nm">招牌冰拿铁<small>Iced Latte · 薄荷叶特调</small></div><div class="pr">¥28</div></div>
+            <div class="menu-item"><div class="nm">经典美式<small>Americano</small></div><div class="pr">¥22</div></div>
+            <div class="menu-item"><div class="nm">燕麦奶咖<small>Oat Milk Coffee</small></div><div class="pr">¥30</div></div>
+            <div class="menu-item"><div class="nm">手冲单品<small>Pour Over</small></div><div class="pr">¥38</div></div>
+            <div class="menu-item"><div class="nm">柠檬蛋糕<small>Lemon Cake · 人气甜品</small></div><div class="pr">¥26</div></div>
+            <div class="menu-item"><div class="nm">提拉米苏<small>Tiramisu</small></div><div class="pr">¥28</div></div>
+            <div class="menu-item"><div class="nm">特调气泡<small>Signature Soda</small></div><div class="pr">¥26</div></div>
+            <div class="menu-item"><div class="nm">晚间特调酒<small>Evening Cocktail · 夜场限定</small></div><div class="pr">¥48</div></div>
+        </div>
+        <div class="menu-note">* 菜单与价格为示意，实际以店内为准 · 人均约 ¥36</div>
+    </div>
+</section>
+
+<!-- ===== VIBE / EVENT ===== -->
+<section class="vibe" id="vibe">
+    <div class="wrap">
+        <div class="vibe-grid">
+            <div class="vibe-box">
+                <div class="serif">More than coffee.</div>
+                <p>入夜后的 SOFA，是一间有温度的音乐现场。民谣、老歌、合唱……这里不需要完美的演出，只要真实跳动的心音。</p>
+                <ul class="vibe-list">
+                    <li><span class="t">♪</span><div><b>夏日音乐会</b>　本地音乐人现场演出，含饮品手礼</div></li>
+                    <li><span class="t">♪</span><div><b>周三茶会</b>　"莲意古韵"主题雅集，以茶会友</div></li>
+                    <li><span class="t">♪</span><div><b>民谣之夜</b>　吉他与歌声，滁州的夜间温柔</div></li>
+                    <li><span class="t">♪</span><div><b>深夜小聚</b>　营业至凌晨 1 点，越夜越热闹</div></li>
+                </ul>
+            </div>
+            <div class="gallery">
+                <div class="g">🎸</div>
+                <div class="g">🎤</div>
+                <div class="g">🍹</div>
+                <div class="g">🕯️</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== VISIT ===== -->
+<section class="visit" id="visit">
+    <div class="wrap">
+        <div class="sec-head">
+            <div class="tag">Visit Us</div>
+            <h2>到店指南</h2>
+            <p>来滁州，喝一杯 SOFA 再走</p>
+        </div>
+        <div class="info-grid">
+            <div class="info-card">
+                <h3><span class="dot"></span>营业信息</h3>
+                <div class="info-row"><span class="ic">🕙</span><div><div class="lbl">营业时间</div><span class="hours-hl">10:30 – 次日 01:00</span>（日咖夜酒）</div></div>
+                <div class="info-row"><span class="ic">📍</span><div><div class="lbl">地址</div>滁州市琅琊区育新东路158号<br>悦达889文创街区 9栋 206-207<br>（原1912街区·打篮球场地往前二楼）</div></div>
+                <div class="info-row"><span class="ic">📞</span><div><div class="lbl">电话</div>138 5500 5031</div></div>
+                <div class="info-row"><span class="ic">💰</span><div><div class="lbl">人均</div>约 ¥36　·　评分 ⭐ 4.3</div></div>
+                <div class="info-row"><span class="ic">🚌</span><div><div class="lbl">公交</div>解放小学 / 南大院 / 东大街站<br>23、5、11、12 路等可达</div></div>
+            </div>
+            <div class="info-card">
+                <h3><span class="dot"></span>位置 · 周边</h3>
+                <p style="color:var(--muted);font-size:14.5px;margin-bottom:14px;">位于老城中心，被南湖与内城河环抱，逛吃夜游一站串联。</p>
+                <div class="map-box">
+                    SOFA COFFEE
+                    <small>悦达889 · 琅琊区 · 滁州</small>
+                </div>
+                <p style="color:var(--muted);font-size:13.5px;margin-top:14px;">周边：南湖 · 四合路美食街 · 凤凰夜市 · 三里亭小吃街</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== CTA ===== -->
+<section class="cta">
+    <h2>靠进沙发，把时间调慢</h2>
+    <p>我们在悦达889，等你来坐一坐。白天喝咖啡，入夜听首歌。</p>
+    <a href="#visit" class="btn-primary">📍 导航到店</a>
+    <div class="social">
+        <a href="#" title="微信">💬</a>
+        <a href="#" title="微博">🔴</a>
+        <a href="#" title="小红书">📕</a>
+        <a href="#" title="抖音">🎵</a>
+    </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+    <div class="foot-grid">
+        <div>
+            <div class="foot-logo">SOFA COFFEE</div>
+            <p>沙发咖啡 · 滁州复古美式咖啡馆</p>
+            <p>日咖夜酒 · 精品咖啡 · 民谣现场</p>
+            <p> Slow Down, Stay Awhile.</p>
+        </div>
+        <div>
+            <h4>快速链接</h4>
+            <a href="#about">关于我们</a>
+            <a href="#menu">咖啡菜单</a>
+            <a href="#vibe">音乐现场</a>
+            <a href="#visit">到店指南</a>
+        </div>
+        <div>
+            <h4>联系我们</h4>
+            <p>📍 悦达889·9栋206-207</p>
+            <p>📞 138 5500 5031</p>
+            <p>🕙 10:30 – 01:00</p>
+        </div>
+    </div>
+    <div class="copy">© 2026 SOFA COFFEE 沙发咖啡 · 滁州　|　本页为宣传示意，内容以店内实际为准</div>
+</footer>
+
+<script>
+    // 导航栏滚动变色
+    const hdr=document.getElementById('hdr');
+    window.addEventListener('scroll',()=>{
+        if(window.scrollY>60)hdr.classList.add('scrolled');
+        else hdr.classList.remove('scrolled');
+    });
+</script>
+</body>
+</html>

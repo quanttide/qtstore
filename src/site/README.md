@@ -9,13 +9,12 @@ src/site/
 ├── index.html            # 宣传页（静态，不读数据）
 ├── 404.html
 ├── stores/               # 门店宣传页（每店一页，手写单文件 HTML）
+│   ├── sofa-coffee.html  # SOFA COFFEE 沙发咖啡
 │   └── jin-gallery.html  # 槿·画廊·咖啡
 └── data/
     ├── stores.json       # 门店数据（唯一事实源）
     └── schema.md         # 字段定义与业务约定
 ```
-
-SOFA COFFEE 的门店宣传站暂放实验室 `quanttide-store-lab` 的 `src/lite/`，待独立仓建立后再迁。
 
 ## 收录一家新店
 
