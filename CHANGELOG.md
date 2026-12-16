@@ -12,7 +12,8 @@
 
 ### 变更
 
-- SOFA COFFEE（悦达889店）的信息与门店页模板移至实验室 `quanttide-store-lab` 的 `src/lite/`，重做为门店宣传站；本站仅留门店列表
+- `index.html` 重新做成宣传页：量潮门店中心做什么、没核实就不写、已收录 SOFA COFFEE 悦达889店（链到实验室上线位）
+- SOFA COFFEE（悦达889店）的信息与门店页模板移至实验室 `quanttide-store-lab` 的 `src/lite/`，重做为门店宣传站
 - 删去 `build.py` 与 `templates/store.html`，流水线不再构建、上传 `stores/`
 
 ## [0.1.2] - 2026-12-17
