@@ -1,6 +1,6 @@
 # 站点源码
 
-街遇（JIEYU，量潮旗下品牌，字标「量潮jieyu」）的正式站点，三个页面：`index.html` 是杂志式封面与本期发现，`stores/{id}.html` 是门店专题页，`about.html` 是品牌介绍与联系方式。
+量潮街遇（JIEYU，量潮旗下品牌）的正式站点，三个页面：`index.html` 是杂志式封面与本期发现，`stores/{id}.html` 是门店专题页，`about.html` 是品牌介绍与联系方式。
 
 ## 目录
 
