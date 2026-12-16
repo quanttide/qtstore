@@ -10,10 +10,17 @@
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-17
+
 ### 变更
 
 - 站点简化为两层：门店列表（`index.html`，原 `map.html` 地图页并入首页）与门店主页（`stores/{id}.html`）；删去品牌首页、FAQ 页（模板、生成、`faq` 字段与数据）
 - 部署链路由 GitHub Pages 改为阿里云 OSS + CDN（对齐 qtcloud-media 模式）：`manifests/terraform/`（qtstore-site 桶 + store.quanttide.com CDN 私有回源）、`scripts/configure-store-cdn.sh`（泛域名证书绑定）、部署流水线改 site/* tag 触发
+- 补充 `.gitignore`，避免 Terraform 本地缓存与 state 被误提交
+
+### 移除
+
+- 误提交的 Terraform 本地缓存与 state 文件
 
 ## [0.1.0] - 2026-10-31
 
@@ -30,10 +37,3 @@
 ### 移除
 
 - `examples/site/` 四页原型，已收敛进 `src/site/`
-
-## [Unreleased]
-
-### 新增
-
-- 仓库初始化：README、`src/site/` 站点源码占位
-- `examples/site/` 四页原型迁入：首页、滁州老城门店地图、门店信息卡、SOFA COFFEE 常见问题；自 `quanttide-context-of-founder` 的 `default/laboratory/` 迁入
