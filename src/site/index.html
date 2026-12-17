@@ -52,8 +52,8 @@
 
   /* 图片容器：悬停轻微放大 */
   .pic{overflow:hidden;background:var(--white)}
-  .pic svg{width:100%;height:auto;transition:transform .6s ease}
-  .pic:hover svg{transform:scale(1.03)}
+  .pic svg,.pic img{width:100%;height:auto;transition:transform .6s ease}
+  .pic:hover svg,.pic:hover img{transform:scale(1.03)}
 
   /* 到店信息 */
   .visit{margin-top:96px}
@@ -153,7 +153,7 @@
 
   <section id="featured">
     <div class="wrap">
-      <div class="slabel"><span>本期发现</span><span>01 — 02 / PLACES WORTH FINDING</span></div>
+      <div class="slabel"><span>本期发现</span><span>01 — 03 / PLACES WORTH FINDING</span></div>
 
       <article class="feature">
         <a class="block pic" href="stores/sofa-coffee.html"><svg viewBox="0 0 900 300" role="img" aria-label="SOFA COFFEE：复古美式空间里的沙发与吊灯">
@@ -240,6 +240,17 @@
           <h2><a href="stores/jin-gallery.html">槿 · 画廊 · 咖啡</a></h2>
           <p>开在装修公司里的艺术乌托邦。看展、喝咖啡、做手作，让艺术成为日常的一部分。</p>
           <a class="more" href="stores/jin-gallery.html">进店看看 →</a>
+        </div>
+      </article>
+
+      <article class="feature">
+        <a class="block pic" href="stores/zhujia-beef-soup.html"><img src="assets/zhujia-beef-soup-1.webp" alt="冬夜小牛肉汤馆，玻璃透出暖光，几桌人围火锅"></a>
+        <div class="txt">
+          <div class="idx">03 / BEEF SOUP</div>
+          <h2><a href="stores/zhujia-beef-soup.html">朱家牛肉汤馆</a></h2>
+          <div class="slogan">天一冷，就想往这儿钻。</div>
+          <p>冬</p>夜推门，热气糊了眼镜。一锅牛骨，先喝汤，再啃骨，最后下粉丝。</p>
+          <a class="more" href="stores/zhujia-beef-soup.html">进店看看 →</a>
         </div>
       </article>
     </div>
