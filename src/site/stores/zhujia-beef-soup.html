@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>朱家牛肉汤馆 · 认识你，也记得你爱吃什么</title>
+<style>
+  :root{
+    --paper:#f7f3ea; --ink:#22201d; --soft:#6f6a60; --red:#b5302e; --gold:#c9973f;
+    --line:#e2d9c5; --card:#fffdf8;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+    color:var(--ink);background:var(--paper);line-height:1.9;-webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:600px;margin:0 auto;padding:0 0 10px}
+  .pad{padding:0 24px}
+
+  /* 首屏 */
+  .hero{padding:54px 24px 26px}
+  .hero .hi{font-size:13px;color:var(--red);letter-spacing:2px;margin-bottom:16px;font-weight:600}
+  .hero h1{font-size:25px;line-height:1.55;font-weight:700;letter-spacing:.5px}
+  .hero h1 .em{color:var(--red)}
+  .hero .sign{margin-top:20px;font-size:13px;color:var(--soft);text-align:right}
+
+  /* 图文段落：图为主 */
+  .scene{margin:8px 0 0}
+  .scene .img{width:100%;display:block}
+  .scene .txt{padding:18px 24px 6px}
+  .scene .tag{font-size:11px;color:var(--gold);letter-spacing:2px;font-weight:700;margin-bottom:6px}
+  .scene .line1{font-size:20px;font-weight:700;line-height:1.45;margin-bottom:8px}
+  .scene p{font-size:15px;color:#4a463f}
+  .scene p .em{color:var(--red);font-weight:600}
+
+  /* 牛骨高亮条 */
+  .bone{margin:14px 24px;background:linear-gradient(135deg,#8f2220,#b5302e);color:#fff;border-radius:8px;padding:20px 20px}
+  .bone h3{font-size:20px;margin-bottom:8px;line-height:1.35}
+  .bone p{font-size:14px;opacity:.95}
+  .bone .heart{display:inline-block;margin-top:10px;font-size:12px;color:var(--gold);letter-spacing:1px;font-weight:600}
+
+  /* 结尾信 */
+  .letter{padding:30px 24px 10px;margin-top:10px;border-top:1px solid var(--line)}
+  .letter p{font-size:15px;margin-bottom:12px;color:#3a3733}
+  .letter .sign{text-align:right;font-size:13px;color:var(--soft);margin-top:6px}
+  .letter .sign b{color:var(--ink);font-size:15px}
+
+  /* 实用：轻 */
+  .only{padding:22px 24px;margin-top:8px;border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
+  .only .line{padding:4px 0}
+  .only b{color:var(--ink)}
+
+  .foot{padding:26px 24px 24px;border-top:1px solid var(--line);text-align:center}
+  .foot .name{font-size:20px;font-weight:800;letter-spacing:1px}
+  .foot .name span{color:var(--red)}
+  .foot .slogan{font-size:12px;color:var(--soft);margin-top:6px;letter-spacing:1px}
+  .foot .act{display:inline-block;margin-top:14px;background:var(--red);color:#fff;padding:10px 24px;border-radius:20px;font-size:14px;font-weight:600;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <div class="hi">朱家牛肉汤馆 · 吾悦广场旁</div>
+    <h1>天一冷，<br><span class="em">就想往这儿钻</span>。</h1>
+    <div class="sign">—— 朱家</div>
+  </div>
+
+  <!-- 1 进店：冷 → 暖 -->
+  <div class="scene">
+    <img class="img" src="../assets/zhujia-beef-soup-1.png" alt="冬夜小牛肉汤馆，玻璃透出暖光，几桌人围火锅" />
+    <div class="txt">
+      <div class="tag">推门</div>
+      <div class="line1">外头冷，一进门全是热气</div>
+      <p><span class="em">雾糊了眼镜，几桌人正围着锅，就知道来对了。</span></p>
+    </div>
+  </div>
+
+  <!-- 2 吃：牛骨的仪式 -->
+  <div class="scene">
+    <img class="img" src="../assets/zhujia-beef-soup-2.png" alt="一锅牛骨火锅，冒着热气" />
+    <div class="txt">
+      <div class="tag">坐下</div>
+      <div class="line1">牛骨端上来，一抿就脱骨</div>
+      <p><span class="em">先喝汤，再啃骨，最后下粉丝吸饱汤。</span></p>
+    </div>
+  </div>
+
+  <!-- 3 谁来都自在：两种人并成一屏 -->
+  <div class="scene">
+    <img class="img" src="../assets/zhujia-beef-soup-3.png" alt="一个人低头喝牛肉汤" />
+    <div class="txt">
+      <div class="tag">谁来都行</div>
+      <div class="line1">带朋友来热闹，一个人来也踏实</div>
+      <p><span class="em">第一次来不用解释，啃口牛骨他就懂了；一个人来，也没人打扰你。</span></p>
+    </div>
+  </div>
+
+  <!-- 4 为什么一直在：有人守着 -->
+  <div class="scene">
+    <img class="img" src="../assets/zhujia-beef-soup-4.png" alt="店主深夜守着熬汤的锅" />
+    <div class="txt">
+      <div class="tag">留一盏灯</div>
+      <div class="line1">这锅热的一直在，因为有人一直守着</div>
+      <p><span class="em">中午开门，夜里十二点打烊。</span></p>
+    </div>
+  </div>
+
+  <div class="letter">
+    <p>天冷了，来喝碗热的。</p>
+    <div class="sign">—— <b>朱家牛肉汤馆</b></div>
+  </div>
+
+  <div class="only">
+    <div class="line"><b>营业</b>　中午开门 — 夜里 12:00 打烊</div>
+    <div class="line"><b>地址</b>　滁州吾悦广场旁 · 南谯区同乐街道</div>
+    <div class="line"><b>订座</b>　【店主填电话 / 微信】</div>
+    <div class="line"><b>招牌</b>　牛骨火锅 · 78元起送两个素菜</div>
+  </div>
+
+  <div class="foot">
+    <div class="name">朱家<span>牛肉汤馆</span></div>
+    <div class="slogan">认识你，也记得你爱吃什么</div>
+    <a class="act" href="#">导航到店</a>
+  </div>
+
+</div>
+</body>
+</html>
