@@ -41,8 +41,10 @@ resource "alicloud_fcv3_function" "this" {
   }
 
   environment_variables = {
-    QTSTORE_PORT       = "8080"
+    QTSTORE_PORT        = "8080"
     QTSTORE_STORES_FILE = "/data/stores.json"
+    # 本地时区：看板的「最忙时段」按本地小时算，不是 UTC
+    TZ = "Asia/Shanghai"
   }
 
   tags = {

@@ -22,7 +22,10 @@ RUN CGO_ENABLED=0 GOOS=linux go build -trimpath \
 
 FROM alpine:3.20
 
-RUN addgroup -S app && adduser -S -G app app
+# tzdata 是 TZ 生效的前提：alpine 默认没有时区库，Go 会退回 UTC，
+# 看板的「最忙时段」就会拿 UTC 小时当作本地小时（17 点下的单显示 09）。
+RUN apk add --no-cache tzdata \
+ && addgroup -S app && adduser -S -G app app
 
 COPY --from=build /out/qtstore-server /usr/local/bin/qtstore-server
 COPY src/site/data/stores.json /data/stores.json
@@ -30,7 +33,8 @@ COPY src/site/data/stores.json /data/stores.json
 USER app
 
 ENV QTSTORE_PORT=8080 \
-    QTSTORE_STORES_FILE=/data/stores.json
+    QTSTORE_STORES_FILE=/data/stores.json \
+    TZ=Asia/Shanghai
 
 EXPOSE 8080
 
