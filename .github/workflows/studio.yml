@@ -5,10 +5,14 @@ name: Studio CI
 on:
   push:
     branches: [main]
-    paths: ['src/studio/**']
+    paths:
+      - 'src/studio/**'
+      - '.github/workflows/studio.yml'
     tags: ['studio/*']
   pull_request:
-    paths: ['src/studio/**']
+    paths:
+      - 'src/studio/**'
+      - '.github/workflows/studio.yml'
 
 jobs:
   build:

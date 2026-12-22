@@ -6,10 +6,14 @@ name: Provider CI
 on:
   push:
     branches: [main]
-    paths: ['src/provider/**']
+    paths:
+      - 'src/provider/**'
+      - '.github/workflows/provider.yml'
     tags: ['provider/*']
   pull_request:
-    paths: ['src/provider/**']
+    paths:
+      - 'src/provider/**'
+      - '.github/workflows/provider.yml'
 
 jobs:
   build:

@@ -6,10 +6,14 @@ name: Lite CI
 on:
   push:
     branches: [main]
-    paths: ['src/lite/**']
+    paths:
+      - 'src/lite/**'
+      - '.github/workflows/lite.yml'
     tags: ['lite/*']
   pull_request:
-    paths: ['src/lite/**']
+    paths:
+      - 'src/lite/**'
+      - '.github/workflows/lite.yml'
 
 jobs:
   build:

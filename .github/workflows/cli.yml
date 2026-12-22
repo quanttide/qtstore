@@ -5,10 +5,14 @@ name: CLI CI
 on:
   push:
     branches: [main]
-    paths: ['src/cli/**']
+    paths:
+      - 'src/cli/**'
+      - '.github/workflows/cli.yml'
     tags: ['cli/*']
   pull_request:
-    paths: ['src/cli/**']
+    paths:
+      - 'src/cli/**'
+      - '.github/workflows/cli.yml'
 
 jobs:
   build:
