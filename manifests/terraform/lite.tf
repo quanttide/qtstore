@@ -51,13 +51,15 @@ resource "alicloud_cdn_domain_config" "lite_private_back" {
   }
 }
 
-# 根路径改写为 /index.html（私有回源与 OSS 静态托管默认首页冲突的同一个绕法）
+# 回源改写：非 /assets/ 的路径一律回源到 /index.html。
+# 这既是私有回源下根路径绕法（同 site），也是 SPA 回退——否则前端路由 /store/:id、/board
+# 会被 OSS 的 error_document 回成 404 状态码（内容虽是 index.html，状态码却是错的）。
 resource "alicloud_cdn_domain_config" "lite_root_rewrite" {
   domain_name   = alicloud_cdn_domain_new.lite.domain_name
   function_name = "back_to_origin_url_rewrite"
   function_args {
     arg_name  = "source_url"
-    arg_value = "^/$"
+    arg_value = "^/(?!assets/).*$"
   }
   function_args {
     arg_name  = "target_url"
@@ -69,7 +71,7 @@ resource "alicloud_cdn_domain_config" "lite_root_rewrite" {
   }
 }
 
-# 强制 HTTPS
+# 强制 HTTPS（lite）
 resource "alicloud_cdn_domain_config" "lite_https_force" {
   domain_name   = alicloud_cdn_domain_new.lite.domain_name
   function_name = "https_force"
