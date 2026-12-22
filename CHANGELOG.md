@@ -13,11 +13,16 @@
 ### Added
 
 - 四端初始化（各自首个 alpha）：`src/provider`（Go，门店只读 + 订单写入 + 经营汇总，标准库 only）、`src/lite`（React + Vite + TS，门店清单／详情下单／看板）、`src/studio`（Flutter，一页经营看板）、`src/cli`（Rust，health／store list／store get）。
-- 四条流水线：`provider.yml`、`lite.yml`、`studio.yml`、`cli.yml`，按路径与 `*/v*` tag 触发构建与测试。
+- **线上可用**：宣传站 `store.quanttide.com`（原样）、Lite `lite.store.quanttide.com`、Studio Web `studio.store.quanttide.com`、接口 `api.quanttide.com/qtstore`。
+- provider 上线：FC 函数 `qtstore-prod`（容器镜像，门店数据随镜像进 `/data/stores.json`）与 RAM 角色；七条 `/qtstore/*` 路由登记在 `quanttide-platform` 的网关脚本里——走**标准 API 网关**，前端与课程示例不直连 FC 域名。
+- 基础设施进 IaC：`qtstore-lite` / `qtstore-studio` 两个静态桶、两条 CDN 域名（私有回源 + HTTPS + CNAME）、`fc.tf`（FC + HTTP 触发器）。
+- 发布流水线：`deploy-lite.yml`、`deploy-studio.yml`、`deploy-provider.yml`；构建与测试四条 `provider.yml`／`lite.yml`／`studio.yml`／`cli.yml`，按路径与 `*/v*` tag 触发。
+- `scripts/configure-cdn-cert.sh`：三个域名各自一张证书（`*.quanttide.com` 覆盖不到 `lite.store`／`studio.store` 这类二级子域）。
 
 ### Changed
 
 - 许可从 CC BY 4.0 改为 Apache-2.0（本仓已含代码端；领域仓与简介仓仍 CC BY 4.0）。
+- provider 版本由镜像 tag 注入二进制，`/healthz` 报的版本与 tag 同源；镜像装 `tzdata` 并设 `TZ=Asia/Shanghai`——看板的「最忙时段」此前按 UTC 小时算。
 
 ## [0.2.2] - 2026-12-17
 
@@ -26,8 +31,6 @@
 - 首页「本期发现」收录朱家牛肉汤馆，门店数据写入 `data/stores.json`
 - 朱家牛肉汤馆门店页与素材改用英文命名，图片压缩为 WebP
 - 部署流水线补传 `src/site/assets/` 素材目录
-
-## [Unreleased]
 
 ## [0.2.1] - 2026-12-17
 

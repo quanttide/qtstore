@@ -18,6 +18,18 @@
 
 四个代码端共用一份接口契约：`GET /healthz`、`GET /version`、`GET /stores`、`GET /stores/{id}`、`POST /orders`、`GET /orders?storeId=`、`GET /orders/summary?storeId=`；错误体统一 `{"error":"…"}`。lite 缺省打 `http://localhost:8080`，studio 与 cli 各自用 `--dart-define` 与 `QTSTORE_API_BASE_URL` 覆盖。
 
+## 线上地址
+
+| 形态 | 地址 | 内容 |
+|------|------|------|
+| 宣传站 | <https://store.quanttide.com> | 门店中心宣传页与门店页 |
+| Lite | <https://lite.store.quanttide.com> | 手机上看的门店清单、门店详情下单、今日看板 |
+| Studio（Web） | <https://studio.store.quanttide.com> | Flutter 工作台的 Web 版（桌面端不发布） |
+| 接口 | <https://api.quanttide.com/qtstore> | provider 经**标准 API 网关**暴露（七条路由登记在 `quanttide-platform` 的 `scripts/api-gateway/deploy.sh` 的 `/qtstore/*` 段）；前端与课程示例一律走网关地址，不直连 FC 域名 |
+
+三个 CDN 域名各有一张证书（`*.quanttide.com` 只覆盖一级子域，`lite.store` / `studio.store` 是二级子域，必须单签）：续期后跑 `bash scripts/configure-cdn-cert.sh`。
+
+
 ## 目录结构
 
 ```
