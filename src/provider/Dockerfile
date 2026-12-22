@@ -8,12 +8,17 @@
 
 FROM golang:1.26-alpine AS build
 
+# 版本段来自镜像 tag（CI 由 build-arg 注入）
+ARG VERSION=dev
+
 WORKDIR /src
 
 COPY src/provider/go.mod ./
 COPY src/provider/ ./
 
-RUN CGO_ENABLED=0 GOOS=linux go build -trimpath -ldflags="-s -w" -o /out/qtstore-server ./cmd/server
+RUN CGO_ENABLED=0 GOOS=linux go build -trimpath \
+  -ldflags="-s -w -X github.com/quanttide/qtstore-provider/internal/version.Version=${VERSION}" \
+  -o /out/qtstore-server ./cmd/server
 
 FROM alpine:3.20
 

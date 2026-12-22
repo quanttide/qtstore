@@ -58,6 +58,7 @@ jobs:
         run: |
           VERSION="${GITHUB_REF_NAME#provider/}"
           TAG="${VERSION}-${GITHUB_SHA::7}"
+          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
           echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
           echo "image=${{ secrets.ALIYUN_ACR_REGISTRY }}/${{ env.ACR_NAMESPACE }}/${{ env.PROVIDER_IMAGE }}:${TAG}" >> "$GITHUB_OUTPUT"
 
@@ -79,6 +80,9 @@ jobs:
           push: true
           provenance: false
           sbom: false
+          # 版本注入二进制：/healthz 的 version 与镜像 tag 同源，免得两处对不上
+          build-args: |
+            VERSION=${{ steps.tag.outputs.version }}
           tags: ${{ steps.tag.outputs.image }}
 
   deploy:

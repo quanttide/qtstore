@@ -1,7 +1,9 @@
-// Package version 是 provider 自身的版本标识，供 /version 与 /healthz 回报。
+// Package version 保存构建版本号。
 //
-// 版本号只在这里改；仓的发行版本（CHANGELOG）由收口处统一决定，两者不联动。
+// 本地构建默认 dev；发布构建由 Dockerfile 用 -ldflags 注入，取值就是镜像 tag 的版本段
+// （provider/v0.1.0-alpha.3 → 0.1.0-alpha.3），所以 /healthz 与 /version 的版本号
+// 永远跟 tag 对得上，不用手工改这个文件。
 package version
 
-// Version 是 provider 二进制版本，与 /healthz、/version 的响应一致。
-const Version = "0.1.0-alpha.1"
+// Version 是当前构建的版本号。
+var Version = "dev"
