@@ -1,25 +1,41 @@
 # qtstore
 
-量潮街遇（JIEYU）— 独立城市指南式的门店展示与发现站点。
+量潮街遇（JIEYU）— 独立城市指南式的门店展示与发现站点，兼制造业与门店课程的示范仓。
 
 ## 概述
 
 对外呈现门店中心：一页宣传页讲清门店中心做什么、给谁用、已收录哪家店。线上地址 [store.quanttide.com](https://store.quanttide.com)。
+
+## 端位
+
+| 端位 | 路径 | 干什么 | 怎么起 |
+|------|------|--------|--------|
+| site | `src/site/` | 宣传页与门店数据规范（`data/stores.json` + `schema.md`） | 见其 README |
+| lite | `src/lite/` | 手机上看的门店清单、门店详情下单、今日看板三数 | `npm install && npm run dev` |
+| studio | `src/studio/` | 门店工作台：一页经营看板（三个数大字） | `flutter run --dart-define=QTSTORE_API_BASE_URL=…` |
+| provider | `src/provider/` | 接口端：门店只读、订单写入、经营汇总（Go，只用标准库） | `go run ./cmd/server` |
+| cli | `src/cli/` | 命令行：`qtstore health`、`qtstore store list`、`qtstore store get <id>` | `cargo install --path .` |
+
+四个代码端共用一份接口契约：`GET /healthz`、`GET /version`、`GET /stores`、`GET /stores/{id}`、`POST /orders`、`GET /orders?storeId=`、`GET /orders/summary?storeId=`；错误体统一 `{"error":"…"}`。lite 缺省打 `http://localhost:8080`，studio 与 cli 各自用 `--dart-define` 与 `QTSTORE_API_BASE_URL` 覆盖。
 
 ## 目录结构
 
 ```
 qtstore/
 ├── src/site/              # 站点源码（宣传页与门店数据规范，见其 README）
+├── src/lite/              # 门店 Lite（React + Vite + TS）
+├── src/studio/            # 门店工作台（Flutter）
+├── src/provider/          # 接口端（Go，标准库 only）
+├── src/cli/               # 命令行（Rust，clap）
 ├── manifests/terraform/   # 部署基础设施（OSS 桶 + CDN，见其 README）
 ├── scripts/               # CDN 证书绑定等运维脚本
-└── .github/workflows/     # 部署流水线（site/* tag 触发，构建后发 OSS + CDN）
+└── .github/workflows/     # 流水线：deploy-site.yml 按 site/* 发版，其余四份按路径与 */v* 构建与测试
 ```
 
 ## 收录一家新店
 
-按 `src/site/data/schema.md` 写进 `src/site/data/stores.json`；门店主页的生成暂放在实验室 `quanttide-store-lab` 的 `src/lite/`。发版见 `src/site/README.md`。
+按 `src/site/data/schema.md` 写进 `src/site/data/stores.json`；provider 直接读这份文件，改完重启接口即可见。发版见 `src/site/README.md`。
 
 ## 许可
 
-[CC BY 4.0](LICENSE)
+[Apache-2.0](LICENSE)

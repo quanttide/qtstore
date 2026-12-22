@@ -1,0 +1,31 @@
+name: Provider CI
+
+# 门店中心的接口端：构建、静态检查与测试。tag provider/* 触发同一条流水线，
+# 部署（FC + 网关）等这端有了第一个真实资源再接。
+
+on:
+  push:
+    branches: [main]
+    paths: ['src/provider/**']
+    tags: ['provider/*']
+  pull_request:
+    paths: ['src/provider/**']
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: src/provider
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: src/provider/go.mod
+          cache-dependency-path: src/provider/go.sum
+      - name: Vet
+        run: go vet ./...
+      - name: Test
+        run: go test ./...
+      - name: Build
+        run: go build ./...

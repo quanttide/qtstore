@@ -8,6 +8,17 @@
 
 ---
 
+## [Unreleased]
+
+### Added
+
+- 四端初始化（各自首个 alpha）：`src/provider`（Go，门店只读 + 订单写入 + 经营汇总，标准库 only）、`src/lite`（React + Vite + TS，门店清单／详情下单／看板）、`src/studio`（Flutter，一页经营看板）、`src/cli`（Rust，health／store list／store get）。
+- 四条流水线：`provider.yml`、`lite.yml`、`studio.yml`、`cli.yml`，按路径与 `*/v*` tag 触发构建与测试。
+
+### Changed
+
+- 许可从 CC BY 4.0 改为 Apache-2.0（本仓已含代码端；领域仓与简介仓仍 CC BY 4.0）。
+
 ## [0.2.2] - 2026-12-17
 
 ### 变更
