@@ -104,7 +104,8 @@ jobs:
             -backend-config="bucket=${{ env.TF_STATE_BUCKET }}" \
             -backend-config="key=${{ env.TF_STATE_KEY }}" \
             -backend-config="region=cn-hangzhou"
-          terraform workspace select ${{ env.TF_WORKSPACE }} || terraform workspace new ${{ env.TF_WORKSPACE }}
+          # 工作区由 job 级 env 的 TF_WORKSPACE 指定；再跑 workspace select 会报
+          # "The selected workspace is currently overridden using the TF_WORKSPACE" 并退出 1。
 
       - name: Terraform Apply（只动 FC）
         working-directory: manifests/terraform
