@@ -23,9 +23,10 @@ variable "image" {
 }
 
 variable "fc_memory" {
+  # FC 要求 内存(GB)/CPU(核) 比例落在 1~4；cpu 定 0.5 核时内存至少 512MB
   description = "FC 函数内存（MB）"
   type        = number
-  default     = 256
+  default     = 512
 }
 
 variable "fc_timeout" {
