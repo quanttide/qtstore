@@ -48,13 +48,16 @@ resource "alicloud_cdn_domain_config" "studio_private_back" {
   }
 }
 
-# 根路径与任意子路径回源到 /index.html（同 lite 的绕法）
+# 只把根路径回源到 /index.html（私有回源下 OSS 静态托管的绕法）。
+# 不要写成「非 assets 一律回 index.html」——Flutter Web 没有前端路由，
+# 那条正则会把 /main.dart.js、/version.json 这些资源也改写掉，
+# 整站所有路径都回同一份 HTML，页面直接白屏（实测踩过）。
 resource "alicloud_cdn_domain_config" "studio_root_rewrite" {
   domain_name   = alicloud_cdn_domain_new.studio.domain_name
   function_name = "back_to_origin_url_rewrite"
   function_args {
     arg_name  = "source_url"
-    arg_value = "^/(?!assets/|canvaskit/|icons/).*$"
+    arg_value = "^/$"
   }
   function_args {
     arg_name  = "target_url"
